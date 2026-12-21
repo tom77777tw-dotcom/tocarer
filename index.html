@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="陪你一起-家庭照顧管理平台，給台灣家庭照顧者的生活紀錄、健康觀察、家庭分工、回診與支出管理工具。"><title>陪你一起-家庭照顧管理平台 V4.0</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23215e55'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='700' font-size='34'%3E%E9%99%AA%3C/text%3E%3C/svg%3E"><style>:root{--ink:#183e3b;--body:#354b49;--muted:#60706e;--teal:#26645d;--teal-dark:#164b44;--mint:#e6f1ed;--paper:#fff;--bg:#f4f7f5;--line:#d9e4df;--coral:#b9533c;--gold:#ce813c;--red:#a0232b;--shadow:0 12px 35px #153c3010;--rad:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--body);font:16px/1.7 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}a{color:var(--teal-dark);text-decoration:none}button,input{font:inherit}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e79849;outline-offset:3px}h1,h2,h3,h4{color:var(--ink);line-height:1.35;margin:0 0 12px;font-weight:740;letter-spacing:-.025em}h1{font-size:clamp(2rem,4.5vw,3rem)}h2{font-size:clamp(1.4rem,2.4vw,2rem)}h3{font-size:1.2rem}p{margin:0 0 14px}li{margin:.5em 0}small{font-size:.85rem}.wrap{max-width:1160px;margin:auto;padding:0 24px}.head{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:26px;padding:18px 24px}header{background:white;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-weight:780;font-size:1.25rem;color:var(--ink);white-space:nowrap;line-height:1.2}.brand:hover{text-decoration:none}.mark{background:var(--teal);color:white;width:43px;height:43px;display:grid;place-items:center;border-radius:15px 15px 15px 4px;font-size:1.3rem}.brand small{display:block;letter-spacing:.045em;font-weight:600;font-size:.77rem;color:var(--muted);margin-top:4px}nav{display:flex;align-items:center;gap:25px}nav a{white-space:nowrap;font-size:.96rem;color:var(--body);font-weight:630;padding:6px 0;border-bottom:2px solid transparent}nav a[aria-current=page]{border-bottom-color:var(--teal);color:var(--teal-dark)}.plan-link{border:1px solid var(--line);padding:8px 14px;border-radius:12px;white-space:nowrap;font-weight:650}.plan-link span{background:var(--mint);padding:2px 8px;border-radius:15px;margin-left:4px}.menu{display:none}.urgent{background:#f8e8e4;color:#7c2c25;border-bottom:1px solid #e9cec7}.urgent-inner{min-height:49px;display:flex;align-items:center;gap:12px;font-size:.9rem}.urgent-dot{width:9px;height:9px;border-radius:50%;background:#b94d43;flex-shrink:0}.urgent b{white-space:nowrap}.urgent a{color:#842d27;text-decoration:underline;font-weight:740;white-space:nowrap}.urgent .call-em{margin-left:auto;border:1px solid #d9aea6;border-radius:7px;text-decoration:none;padding:2px 10px}main{min-height:70vh;padding-top:32px!important;padding-bottom:65px!important}.hero{background:linear-gradient(115deg,#e2efe9,#edf4f0 70%);border-radius:30px;display:grid;grid-template-columns:1.25fr .75fr;overflow:hidden;border:1px solid #d5e5dd;min-height:355px}.hero-copy{padding:45px 46px 40px}.eyebrow{text-transform:uppercase;color:var(--teal);font-size:.82rem;letter-spacing:.12em;font-weight:790;margin-bottom:12px;display:block}.hero h1{font-size:clamp(2.6rem,5vw,4.2rem);font-weight:800;letter-spacing:-.045em;line-height:1.14;margin-bottom:21px}.hero p{max-width:36em;font-size:1.1rem;color:#3c5b54;margin-bottom:28px}.hero-side{padding:22px 22px 22px 0;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.hero-art{flex:1;min-height:225px;position:relative;border-radius:22px;overflow:hidden;background:#cce1d4;isolation:isolate}.sun{position:absolute;width:120px;height:120px;border-radius:50%;background:#f0cd89;right:40px;top:21px;z-index:-2}.hill{position:absolute;border-radius:50%;z-index:-1}.hill1{width:480px;height:220px;background:#8bb7a3;left:-100px;bottom:-138px;transform:rotate(10deg)}.hill2{width:390px;height:200px;background:#a3c9b6;right:-100px;bottom:-90px;transform:rotate(-12deg)}.figure{position:absolute;width:105px;height:170px;bottom:14px}.elder{left:23%;transform:rotate(-5deg)}.carer{left:52%;transform:rotate(5deg)}.headshape{position:absolute;left:23px;top:14px;width:66px;height:77px;background:#edb794;border-radius:48% 48% 45% 45%;z-index:2}.hair{position:absolute;left:14px;top:0;width:83px;height:83px;border-radius:50% 50% 40% 40%;background:#919f98;z-index:1}.carer .hair{background:#3b5249;height:100px}.headshape:before{content:"";position:absolute;width:4px;height:4px;background:#48534e;top:35px;left:19px;border-radius:50%;box-shadow:28px 0 #48534e}.headshape:after{content:"";position:absolute;width:17px;height:8px;border-bottom:2px solid #925b4d;border-radius:50%;top:47px;left:24px}.bodyshape{position:absolute;left:4px;top:80px;width:104px;height:110px;background:#d8a56c;border-radius:40% 40% 10px 10px}.carer .bodyshape{background:#367166}.art-message{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:14px;letter-spacing:.1em;color:white;background:#275b52be;padding:6px;backdrop-filter:blur(4px)}.hero-contact{display:flex;align-items:center;gap:12px;background:var(--teal-dark);border-radius:17px;color:white;padding:14px 16px}.phone-icon{font-size:1.65rem;background:#ffffff20;width:42px;height:42px;display:grid;place-items:center;border-radius:50%}.hero-contact small{display:block;color:#d3e8dd}.hero-contact strong{font-size:1.65rem;line-height:1.2}.hero-contact .btn{margin-left:auto;font-size:.88rem;padding:7px 12px}.actions{display:flex;gap:11px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;padding:10px 18px;cursor:pointer;border:1px solid transparent;font-weight:700;line-height:1.35;text-decoration:none;transition:transform .14s,background .14s}.btn:hover{text-decoration:none;transform:translateY(-1px)}.primary{background:var(--teal);color:#fff}.primary:hover{background:var(--teal-dark)}.secondary{background:white;border-color:#b5ccc3;color:var(--teal-dark)}.light{background:white;color:var(--teal-dark)}.outline-light{border-color:#b6d4ca;color:white;background:transparent}.section-title{display:flex;justify-content:space-between;align-items:end;margin:40px 0 18px;gap:15px}.section-title h2,.section-title p{margin:0}.section-title p{color:var(--muted)}.section-title .eyebrow{margin-bottom:5px}.entry-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.entry,.panel,.resource-card{background:white;border:1px solid var(--line);border-radius:var(--rad);padding:23px;box-shadow:var(--shadow)}.entry{display:flex;flex-direction:column;align-items:start;min-height:217px;color:var(--body);transition:transform .16s,border-color .16s}.entry:hover{transform:translateY(-3px);border-color:var(--teal);text-decoration:none}.entry-icon{display:grid;place-items:center;font-size:1.6rem;font-weight:700;width:48px;height:48px;border-radius:14px;margin-bottom:16px}.teal{background:#e7f2ed;color:#316a5b}.orange{background:#faeadb;color:#a35a27}.blue{background:#e2ecf3;color:#3e667b}.rose{background:#f8e7e7;color:#ac504c}.entry p{font-size:.96rem;color:var(--muted);margin-bottom:14px}.entry-link{color:var(--teal);font-weight:700;font-size:.92rem;margin-top:auto}.home-bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:24px}.care-note{background:#fff7ed;border-color:#ead9c4}.care-note .eyebrow{color:#925b30}.progress{height:10px;background:#e4ece8;border-radius:8px;overflow:hidden;margin:13px 0 12px}.progress i{height:100%;width:0;display:block;background:var(--teal);border-radius:8px;transition:width .2s}.page-intro{margin:10px 0 28px;max-width:850px}.page-intro p{font-size:1.06rem;color:var(--muted)}.section-h{margin-top:31px;margin-bottom:15px}.stage-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px}.stage-tab{display:flex;flex-direction:column;text-align:left;gap:5px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:15px 14px;cursor:pointer;line-height:1.4;min-height:102px}.stage-tab span{font-size:.85rem;color:var(--muted);font-weight:600}.stage-tab b{font-size:1.07rem}.stage-tab[aria-pressed=true]{background:var(--teal-dark);color:white;border-color:var(--teal-dark)}.stage-tab[aria-pressed=true] span{color:#d6e9e4}.stage-banner{background:var(--mint);border:1px solid #c7dad2;padding:26px;border-radius:20px;margin-bottom:18px}.stage-banner h2{margin-bottom:8px}.stage-banner p{margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.stack{display:grid;gap:14px}.panel h2{font-size:1.45rem}.rich{padding-left:1.25rem;margin:8px 0}.rich li{padding-left:2px}.notice{padding:17px 20px;background:#fff6df;border:1px solid #eddfbd;border-radius:14px;color:#684b22;margin:18px 0}.notice a,.source-list a{text-decoration:underline}.check-list{display:grid;gap:8px;margin:14px 0}.check{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;cursor:pointer;background:#f9fbfa;line-height:1.5}.check:has(input:checked){background:#e4f2e9;border-color:#a6c6b6}.check input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:var(--teal)}.check:has(input:checked) span{color:#35604d}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.chip{padding:9px 16px;border-radius:100px;border:1px solid #b9cdc5;background:white;color:var(--teal-dark);cursor:pointer;font-weight:670;min-height:42px}.chip[aria-pressed=true]{background:var(--teal-dark);border-color:var(--teal-dark);color:white}.topic-head{display:flex;align-items:center;gap:15px}.topic-head .entry-icon{margin:0;flex-shrink:0}.resource-call{border-radius:20px;background:var(--teal-dark);color:#eef8f3;display:flex;align-items:center;gap:12px;padding:25px;margin:20px 0}.resource-call div:first-child{flex:1}.resource-call h2{color:white;margin-bottom:8px}.resource-call .eyebrow{color:#c4e1d5;margin-bottom:7px}.resource-call p{margin:0}.process{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.process>div{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.process>div span{display:grid;background:var(--mint);color:var(--teal);place-items:center;border-radius:50%;width:34px;height:34px;margin-bottom:14px;font-weight:800}.process p{margin:0;color:var(--muted)}.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.resource-card{display:flex;flex-direction:column}.resource-card h3{margin-top:5px}.resource-card .label{font-size:.8rem;font-weight:700;color:#487368}.resource-card p{color:var(--muted)}.resource-card a{font-weight:700;text-decoration:underline;margin-top:auto}.search-panel{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;margin-bottom:16px}.search-panel label{font-weight:700;font-size:.94rem}.search-panel input{display:block;width:100%;border:1px solid #b6ccc3;border-radius:12px;padding:12px 14px;margin:8px 0 15px;background:#fbfdfb;color:var(--ink);font-size:1rem}.search-panel .chips{margin-bottom:0}.muted{color:var(--muted);font-size:.94rem}.faqs{display:grid;gap:10px;margin-top:12px}.faq{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.faq summary{padding:17px 20px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-weight:750;color:var(--ink);list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"＋";font-size:1.2rem;color:var(--teal)}.faq[open] summary:after{content:"−"}.faq[open] summary{border-bottom:1px solid var(--line)}.faq-body{padding:20px}.faq-body p:last-child{margin-bottom:0}.faq-tag{font-size:.81rem;color:var(--teal);font-weight:650;display:block;margin-bottom:4px}.alert-text{background:#f8e8e4;border-left:4px solid #b75547;border-radius:5px;padding:10px 14px;color:#7f3028}.self-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.result{padding:15px;background:var(--mint);color:var(--ink);border-radius:12px}.plan-summary{display:flex;align-items:center;gap:20px;justify-content:space-between;margin-bottom:20px}.plan-summary>div:first-child{flex:1}.plan-section{margin-bottom:16px}.emergency-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.danger{color:var(--red)}.red{background:#fff3f1;border-color:#ebc3be}.red h2{color:#9b3029}.danger-btn{background:#aa3430;color:white}.source-list{display:grid;gap:12px;margin:20px 0}.source-list a{display:block;border-bottom:1px solid var(--line);padding-bottom:10px}.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px;padding-top:32px;padding-bottom:21px}.foot>div{display:flex;flex-direction:column;align-items:start;gap:6px}.foot p{font-size:.95rem;color:var(--muted);margin-top:8px}.foot a,.foot span{font-size:.94rem}.foot .brand span{font-size:1.2rem}.fine{border-top:1px solid var(--line);padding-top:12px;padding-bottom:20px;font-size:.88rem;color:var(--muted)}footer{background:#eaf0ec;border-top:1px solid var(--line)}.skip{position:absolute;left:-2000px;z-index:99;background:white;padding:10px}.skip:focus{left:10px;top:10px}.view[hidden]{display:none}.empty{padding:24px;background:white;border-radius:12px}.plan-summary .actions{justify-content:flex-end}
+@media(max-width:1020px){nav{gap:15px}.head{gap:15px}.entry-grid{grid-template-columns:repeat(2,1fr)}.stage-tabs{grid-template-columns:repeat(3,1fr)}.hero-copy{padding:34px}.hero-side{padding:17px 17px 17px 0}.resource-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.wrap{padding-left:16px;padding-right:16px}.head{flex-wrap:wrap;gap:10px;padding:12px 16px}.brand{font-size:1.08rem}.mark{width:39px;height:39px}.menu{display:block;margin-left:auto;background:white;border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);cursor:pointer}.head nav{display:none;order:5;width:100%;flex-wrap:wrap;gap:9px;padding-top:6px}.head nav.open{display:flex}.head nav a{width:calc(33.33% - 6px);padding:8px 3px}.plan-link{font-size:.9rem;padding:7px 9px}.urgent-inner{font-size:.84rem;gap:7px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}.urgent-inner>span:nth-of-type(2){flex-basis:100%;order:5}.urgent .call-em{margin-left:0}.hero{grid-template-columns:1fr}.hero-copy{padding:28px 23px 16px}.hero h1{font-size:2.8rem}.hero p{font-size:1rem}.hero-side{padding:12px 18px 18px}.hero-art{min-height:170px}.figure{transform:scale(.82);transform-origin:bottom}.elder{left:28%}.carer{left:52%}.hero-contact{padding:12px}.section-title{display:block;margin-top:28px}.section-title p{margin-top:7px}.entry-grid,.home-bottom,.two,.self-grid,.emergency-grid,.resource-grid,.foot{grid-template-columns:1fr}.entry{min-height:0;padding:18px}.entry-icon{margin-bottom:10px}.entry-grid{gap:10px}.stage-tabs{grid-template-columns:repeat(2,1fr);gap:8px}.stage-tab{min-height:76px;padding:12px}.process{grid-template-columns:1fr 1fr}.resource-call{flex-wrap:wrap;padding:20px}.resource-call div:first-child{flex-basis:100%}.three{grid-template-columns:1fr;gap:10px}.panel{padding:19px}.page-intro{margin-top:3px}.plan-summary{display:block}.plan-summary .actions{justify-content:start}.foot{gap:20px}.fine{padding-bottom:20px}main{padding-top:20px!important;padding-bottom:35px!important}}
+@media print{header,.urgent,footer,.plan-summary .actions,#planTabs{display:none!important}body{background:white}main{max-width:none!important;padding:0!important}.view:not(#plan){display:none!important}#plan{display:block!important}.panel{box-shadow:none;break-inside:avoid}.check{break-inside:avoid}.page-intro h1{font-size:24pt}}
+/* Version 2 assessment */
+[hidden]{display:none!important}
+.head{gap:20px}nav{gap:17px}nav .assessment-nav{color:var(--teal-dark);font-weight:800}
+.v2-intro{display:flex;align-items:center;gap:9px}.v2-tag{font-size:.76rem;letter-spacing:.06em;background:#d3e7db;border-radius:5px;padding:3px 8px;color:#28564a;font-weight:750}
+.assessment-feature{margin:25px 0 0;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;background:white;border:1px solid #bfd8cc;border-radius:22px;box-shadow:var(--shadow);padding:25px;align-items:center}
+.assessment-feature h2{margin:5px 0 8px;font-size:1.65rem}.assessment-feature p{color:var(--muted);margin-bottom:15px}.feature-preview{padding:17px 20px;border-radius:16px;background:#edf5f0;display:grid;gap:10px}.preview-line{display:flex;align-items:center;gap:10px;font-size:.95rem;color:#345b50;font-weight:650}.preview-line span{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:white;color:var(--teal);flex:none}.feature-preview p{margin:0;font-size:.86rem}
+.assessment-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}.assess-welcome{padding:33px}.assess-symbol{width:55px;height:55px;border-radius:17px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:1.8rem;font-weight:800;margin-bottom:18px}.assess-welcome h2{font-size:1.9rem}.assess-lead{color:var(--muted);font-size:1.05rem}.assess-feature-list{margin:22px 0;display:grid;gap:8px}.assess-feature-list>div{display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.assess-feature-list span{color:var(--teal);font-size:.9rem;font-weight:780}.assess-start-btn{width:100%;min-height:50px}.privacy-note{font-size:.88rem;color:var(--muted);line-height:1.65;margin:13px 0 0}.assess-aside,.wizard-aside{background:#f9fbfa;box-shadow:none}.mini-divider{height:1px;background:var(--line);margin:18px 0}.wizard-main{padding:28px}.wizard-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.wizard-top .eyebrow{margin:0}.wizard-progress-label{color:var(--muted);font-size:.85rem}.wizard-progress{height:8px;margin:10px 0 21px}.wizard-header h2{font-size:1.55rem;margin:0 0 6px}.wizard-header p{color:var(--muted);font-size:.96rem}.question{padding:19px 0 12px;border:0;border-top:1px solid var(--line);margin:0;min-width:0}.question legend{padding:0 4px 0 0;font-size:1.07rem;font-weight:750;color:var(--ink);max-width:100%;line-height:1.5}.qhint{font-size:.88rem;color:var(--muted);margin:1px 0 9px}.options{display:grid;gap:8px}.option{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid #d1dfd8;border-radius:12px;cursor:pointer;line-height:1.5;background:#fff;color:var(--body)}.option:hover{border-color:#8bb4a1;background:#f7fbf8}.option:has(input:checked){border:2px solid var(--teal);padding:11px 13px;background:#e6f2eb;color:var(--ink);font-weight:620}.option input{accent-color:var(--teal);width:19px;height:19px;flex:0 0 19px;margin:3px 0 0}.wizard-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px}.wizard-actions .primary{min-width:145px}.validation-msg{color:var(--red);font-size:.95rem;font-weight:650;margin:12px 0 0;min-height:1em}.wizard-step{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-weight:630;color:var(--muted)}.wizard-step>span:first-child{height:31px;width:31px;background:#e5ebe7;border-radius:50%;display:grid;place-items:center;flex:none;color:#4d6860;font-size:.88rem}.wizard-step.current{color:var(--teal-dark);font-weight:790}.wizard-step.current>span:first-child,.wizard-step.done>span:first-child{color:white;background:var(--teal)}.wizard-step.done{color:#386a59}.gate{background:#fff0ed;border:1px solid #eabbb1;border-left:5px solid #ad3f35;padding:18px 20px;border-radius:13px;margin:18px 0}.gate h3{color:#94362e}.gate .actions{margin:12px 0}.btn:disabled{opacity:.48;cursor:not-allowed;transform:none}.result-banner{padding:28px;background:var(--teal-dark);border-radius:22px;color:white;margin-bottom:19px}.result-banner h2{color:white;font-size:1.85rem;margin-bottom:10px}.result-banner .eyebrow{color:#cce6da}.result-banner p{color:#e2f0eb}.result-banner .actions{margin-top:18px}.result-banner .btn{white-space:normal}.needs-grid{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 0}.need-pill{padding:6px 12px;background:#e8f0eb;color:#315e50;border:1px solid #c6dbcf;border-radius:100px;font-size:.88rem;font-weight:690}.result-banner .need-pill{background:#fff2;color:#f2faf4;border-color:#ffffff35}
+.result-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:17px;align-items:start}.result-grid .panel{padding:23px}.result-grid .panel h2{font-size:1.4rem}.result-grid .resource-card{box-shadow:none}.action-cards{display:grid;gap:12px}.action-card{border:1px solid #d6e3dd;border-radius:15px;padding:17px;background:#fcfefc}.action-card.soon{border-color:#ecd4b0;background:#fffbf3}.action-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.action-card h3{margin:2px 0 8px;font-size:1.13rem}.timing{display:inline-block;font-size:.78rem;font-weight:780;border-radius:100px;padding:4px 9px;background:#e2efe8;color:#2f6753;white-space:nowrap}.timing.soon{background:#f9e6cc;color:#8b571b}.action-card p{margin:0 0 8px;font-size:.95rem}.action-card .reason{color:var(--muted);font-size:.87rem}.action-card a{font-weight:700;font-size:.9rem;text-decoration:underline}.result-side{display:grid;gap:15px}.result-resource{border-top:1px solid var(--line);padding:10px 0}.result-resource h3{font-size:1rem;margin:0 0 4px}.result-resource p{font-size:.91rem;color:var(--muted);margin:0 0 6px}.result-resource a{text-decoration:underline;font-weight:680;font-size:.9rem}.result-note{border-radius:12px;padding:15px;margin:0 0 17px;background:#fff7e6;border:1px solid #ebd9b3;color:#6f552c;font-size:.93rem}.result-tasklist{padding:17px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:#f4faf6}.result-tasklist .check{background:white}.result-tasklist h3{font-size:1.15rem}.result-tasklist .actions{margin-top:12px}.task-hint{font-size:.86rem;color:var(--muted)}.result-footer{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.result-export-message{font-size:.89rem;color:var(--teal-dark);font-weight:600;margin:10px 0 0}
+#personalPlan{margin-bottom:18px}#personalPlan .check-list{margin-top:13px}.personal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.personal-head h2{margin-bottom:6px}.personal-head .btn{min-height:40px;font-size:.9rem}
+@media(max-width:1020px){nav{gap:12px}.head{gap:10px}.assessment-layout,.result-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+@media(max-width:720px){.assessment-layout,.assessment-feature,.result-grid{grid-template-columns:1fr}.assessment-feature{padding:20px;gap:13px;margin-top:16px}.assess-welcome,.wizard-main,.result-banner{padding:20px}.assess-aside,.wizard-aside{padding:17px}.wizard-step{padding:7px 0}.wizard-actions .primary{min-width:120px}.personal-head{display:block}.hero h1{font-size:2.5rem}.result-grid .panel{padding:18px}.action-top{flex-wrap:wrap}.wizard-top{flex-wrap:wrap}}
+@media print{
+ #personalPlan .actions,#personalPlan a.btn,#personalPlan button{display:none!important}
+ body.print-assessment .view:not(#assessment){display:none!important}
+ body.print-assessment #assessment{display:block!important}
+ body.print-assessment #assessmentStart,body.print-assessment #assessmentWizard,body.print-assessment .result-footer,body.print-assessment .no-print,body.print-assessment #assessmentResult .actions,body.print-assessment a.btn{display:none!important}
+ body.print-assessment #assessmentResult{display:block!important}
+ body.print-assessment .result-grid{display:block}
+ body.print-assessment .result-grid .panel{margin-bottom:14px;break-inside:auto}
+ body.print-assessment .result-banner{background:white;color:var(--ink);border:1px solid #aaa;print-color-adjust:exact}
+ body.print-assessment .result-banner h2,body.print-assessment .result-banner p,body.print-assessment .result-banner .eyebrow,body.print-assessment .result-banner .need-pill{color:var(--ink)}
+ body.print-assessment .action-card{break-inside:avoid}
+}
+
+.designer-credit{font-size:.9rem;font-weight:700;color:var(--teal-dark);letter-spacing:.035em;margin:0!important}
+/* V3.0 family caregiving workbench */
+.v2-tag{margin-left:6px}.workbench-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 27px 23px;border-radius:24px;background:linear-gradient(115deg,#e0efe7,#f7fcf9);border:1px solid #cedfd6;margin-bottom:18px}.workbench-intro h1{font-size:clamp(1.75rem,3.4vw,2.75rem);line-height:1.3;margin:0 0 7px}.workbench-intro p{margin:0;color:#486a60}.workbench-intro .eyebrow{margin-bottom:7px}.today-box{background:#fff;border:1px solid #d1e2d9;border-radius:16px;min-width:150px;padding:13px 17px;text-align:center;display:grid;gap:2px;flex:0 0 auto}.today-box strong{font-size:1.5rem;color:var(--teal-dark);line-height:1.4;font-variant-numeric:tabular-nums}.today-box span{font-size:.82rem;color:var(--muted)}.today-box span:first-child{font-weight:750;letter-spacing:.05em;color:var(--teal-dark)}
+.workspace-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px;background:#fff;padding:12px 15px;border:1px solid var(--line);border-radius:15px;flex-wrap:wrap}.profile-selector{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.profile-selector label{font-size:.9rem;font-weight:740;color:var(--teal-dark)}.profile-selector select{max-width:300px;min-width:150px}.data-local{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.82rem}.data-local.storage-warn{color:#a34432;font-weight:700}.data-local.storage-warn:before{background:#a34432!important}.data-local:before{content:"";width:8px;height:8px;border-radius:50%;background:#5c9c7f;flex:none}.workspace-toolbar a{font-weight:700;font-size:.88rem}.profile-selector select,.record-filters select,.record-filters input,.manager-form input,.manager-form select,.manager-form textarea,.simple-form input{font:inherit;color:var(--ink);border:1px solid #cbdad2;border-radius:10px;background:#fff;min-width:0;max-width:100%;padding:9px 11px;line-height:1.45}.profile-selector select,.record-filters select{padding:7px 10px}.storage-banner{display:none}.storage-banner:not(:empty){display:block;padding:12px 15px;border-radius:12px;background:#fff4e0;border:1px solid #eddbb4;color:#81561e;font-size:.9rem;margin-bottom:13px}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0 24px}.metric-card{padding:17px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:var(--shadow);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;min-height:127px;gap:6px}.metric-card:hover{border-color:#81ae99;text-decoration:none}.metric-head{display:flex;align-items:center;justify-content:space-between;gap:5px}.metric-head span:first-child{font-size:.9rem;color:var(--muted);font-weight:650}.metric-icon{display:grid;place-items:center;height:28px;width:28px;border-radius:9px;background:var(--mint);color:var(--teal);font-size:.93rem;font-weight:780;flex:none}.metric-value{font-size:1.8rem;font-weight:790;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:var(--teal-dark);overflow-wrap:anywhere}.metric-hint{font-size:.84rem;line-height:1.4;color:var(--muted);margin-top:auto}
+.quick-section .section-title{margin:20px 0 12px}.quick-section h2{margin:0;font-size:1.35rem}.simple-link{font-size:.89rem;font-weight:700}.quick-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:24px}.quick-card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px 13px;display:flex;flex-direction:column;gap:7px;text-decoration:none;box-shadow:var(--shadow)}.quick-card:hover{border-color:#88b39d;text-decoration:none;transform:translateY(-1px)}.q-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;font-size:1rem;font-weight:800;flex:none}.q-icon.teal{background:#d9eee2;color:#276b51}.q-icon.rose{background:#f6e2de;color:#a25042}.q-icon.blue{background:#e0edf6;color:#3e6c90}.q-icon.orange{background:#f7ead6;color:#98651e}.quick-card b{color:var(--ink);font-size:1rem;line-height:1.35}.quick-card small{color:var(--muted);font-size:.82rem;line-height:1.5}.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dash-panel{min-height:185px;padding:22px!important}.dash-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}.dash-heading h2{font-size:1.22rem;margin:0}.dash-heading a{font-weight:700;font-size:.85rem;white-space:nowrap}.dash-empty{padding:19px 2px 10px;color:var(--muted);font-size:.94rem}.dash-empty p{margin:0 0 9px}.dash-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e4ede7}.dash-row:last-child{border-bottom:0}.dash-row strong{font-size:.98rem;color:var(--ink);overflow-wrap:anywhere}.dash-row small{display:block;color:var(--muted);font-size:.82rem;line-height:1.4}.due-chip{display:inline-flex;align-items:center;white-space:nowrap;border:1px solid #d4e4da;background:#eff7f2;color:#357058;font-size:.78rem;font-weight:670;padding:3px 8px;border-radius:9px}.due-chip.overdue{border-color:#e9d4b5;background:#fff1da;color:#8b571b}.due-chip.done{background:#e3f0e5;color:#3d7050}.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:13px 0}.week-day{background:#f3f7f4;border:1px solid #e1e9e4;border-radius:10px;min-height:68px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;font-variant-numeric:tabular-nums}.week-day.today{border-color:#69a087;background:#e7f3e9}.week-day b{font-size:1.13rem;color:var(--teal-dark)}.week-day small{font-size:.73rem;color:var(--muted)}.week-day em{font-style:normal;font-size:.7rem;color:#406d56}.support-strip{display:flex;justify-content:space-between;gap:20px;align-items:center;background:linear-gradient(110deg,#edf5ed,#f8fbf4);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:22px}.support-strip h2{margin:0 0 6px;font-size:1.4rem}.support-strip p{margin-top:0;color:var(--muted)}.support-phone{padding:16px 24px;border-radius:16px;background:var(--teal-dark);color:#fff;text-align:center;min-width:155px;display:grid;gap:3px}.support-phone span{font-size:.82rem}.support-phone strong{font-size:2rem;line-height:1.25;color:#fff}.support-phone a{color:#fff;text-decoration:underline;font-size:.9rem;font-weight:720}
+.workspace-page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin:13px 0 19px}.workspace-page-heading h1{font-size:2rem;margin:3px 0 8px}.workspace-page-heading p{margin:0;color:var(--muted)}.workspace-page-heading .btn{white-space:nowrap;margin-top:9px}.module-nav{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 18px}.module-nav a{background:white;border:1px solid var(--line);font-size:.92rem;padding:8px 12px;border-radius:11px;color:var(--teal-dark);font-weight:650;text-decoration:none}.module-nav a[aria-current=page]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}.module-nav a:hover{text-decoration:none;border-color:var(--teal)}.module-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 18px}.summary-tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px}.summary-tile span{font-size:.85rem;color:var(--muted)}.summary-tile strong{display:block;font-size:1.35rem;line-height:1.4;font-weight:790;color:var(--teal-dark);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.manage-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}.manager-list,.manager-form{padding:21px!important;min-width:0}.list-heading{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:13px}.list-heading h2{margin:0;font-size:1.3rem}.small-btn{min-height:35px!important;padding:7px 11px!important;font-size:.88rem;white-space:nowrap}.record-filters{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px;padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}.filter-field{min-width:0;flex:1 1 120px;display:grid;gap:4px}.filter-field label{font-weight:630;font-size:.82rem;color:var(--muted)}.filter-field input, .filter-field select{width:100%;min-height:38px;font-size:.9rem;padding:7px 8px}.filter-field.filter-search{flex:1 1 160px}.record-list{display:grid;gap:11px}.record-card{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fdfefd;min-width:0}.record-card.done{background:#f5f8f5}.record-top{display:flex;justify-content:space-between;align-items:flex-start;gap:9px}.record-top h3{font-size:1.1rem;line-height:1.45;margin:0 0 4px;color:var(--ink);overflow-wrap:anywhere}.record-meta{display:flex;flex-wrap:wrap;gap:5px 13px;font-size:.85rem;color:var(--muted);margin:2px 0 9px;overflow-wrap:anywhere}.record-content{color:var(--body);font-size:.93rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0 11px}.record-divider{border-top:1px solid #e4ece7;margin:10px 0 9px}.record-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.record-actions button{border:1px solid #d3e2d8;min-height:33px;padding:5px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:.85rem;color:var(--teal-dark);background:#fff;font-weight:630}.record-actions button:hover{border-color:var(--teal)}.record-actions button.danger-outline{color:#9c3939}.record-actions button.primary-action{color:#fff;background:var(--teal);border-color:var(--teal)}.record-empty{padding:28px 13px;text-align:center;border:1px dashed #cbded2;border-radius:12px;background:#f6faf7;color:var(--muted)}.record-empty b{display:block;color:var(--teal-dark);margin-bottom:5px}.record-empty p{margin:0;font-size:.91rem}.record-count{font-size:.82rem;color:var(--muted);margin:5px 0}.manager-form h2{margin:0 0 6px;font-size:1.3rem}.manager-form>p{margin-top:0;font-size:.9rem;color:var(--muted)}.managed-form{display:grid;gap:13px}.field{display:grid;gap:5px;min-width:0}.field label{color:var(--ink);font-size:.9rem;font-weight:690}.field label span{color:#a96232}.field input,.field select,.field textarea{width:100%;font-size:.95rem;min-height:40px}.field textarea{resize:vertical;min-height:82px;line-height:1.5}.field-help{font-size:.78rem;color:var(--muted);line-height:1.4}.field-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.form-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 0}.form-actions .primary{flex:1;min-height:44px}.form-feedback{color:var(--teal-dark);font-size:.87rem;min-height:1em;margin:9px 0 0;overflow-wrap:anywhere}.form-feedback.error{color:var(--red);font-weight:680}.health-disclaimer{background:#fff5e4;padding:12px 16px;border:1px solid #e9d6b3;color:#725120;border-radius:12px;font-size:.9rem;margin:12px 0}.health-disclaimer.info-note{background:#eaf3ee;border-color:#cbded1;color:#355d49}.health-disclaimer a{font-weight:730;text-decoration:underline}.measurement{font-weight:790;font-size:1.35rem;line-height:1.3;color:var(--teal-dark);font-variant-numeric:tabular-nums;margin:7px 0}.measurement span{font-size:.85rem;color:var(--muted);font-weight:620}.amount-display{font-size:1.1rem;color:var(--teal-dark);white-space:nowrap;font-weight:780;font-variant-numeric:tabular-nums}.expense-chart{margin:8px 0 17px;padding:13px 14px;background:#f3f8f4;border:1px solid #dce9e0;border-radius:13px}.expense-chart h3{font-size:1rem;margin:0 0 10px}.expense-bar-row{display:grid;grid-template-columns:minmax(80px,1fr) minmax(65px,1.5fr) auto;gap:9px;align-items:center;margin:8px 0;font-size:.84rem}.expense-bar-row strong{font-size:.84rem;white-space:nowrap;color:var(--teal-dark)}.expense-track{height:8px;background:#dce8e0;border-radius:10px;overflow:hidden}.expense-fill{height:100%;border-radius:10px;background:#6b9b83}.record-export{margin-top:14px}.share-note{margin-top:18px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.settings-grid>.panel{min-width:0}.profile-list{display:grid;gap:8px;margin:12px 0 15px}.profile-card{border:1px solid var(--line);background:#f7faf7;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.profile-card b{overflow-wrap:anywhere}.profile-card .record-actions{margin:0}.profile-card.selected{border-color:#84b39b}.profile-card small{color:var(--muted);display:block}.simple-form{margin-top:15px}.simple-form label{font-weight:680;font-size:.92rem}.inline-form{display:flex;gap:8px;margin-top:6px}.inline-form input{flex:1}.privacy-box{margin:12px 0 16px;background:#f8f5eb;border:1px solid #e9dfca;border-radius:12px;padding:13px 15px;color:#735b32;font-size:.91rem}.privacy-box p{margin:4px 0 0}.settings-actions{display:flex;gap:9px;flex-wrap:wrap}.upload-label{cursor:pointer}.file-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.file-hidden:focus-visible+span{outline:2px solid var(--teal)}.formfeedback{min-height:1em}
+@media(max-width:960px){.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.manage-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+@media(max-width:720px){.workbench-intro{padding:19px 17px;align-items:flex-start;flex-wrap:wrap;gap:12px}.workbench-intro h1{font-size:1.75rem}.today-box{min-width:110px;padding:7px 11px;display:flex;gap:7px;align-items:center}.today-box strong{font-size:1.05rem}.today-box span:last-child{display:none}.workspace-toolbar{padding:11px;gap:8px}.profile-selector select{min-width:132px;max-width:190px}.metric-grid{gap:9px}.metric-card{padding:13px;min-height:106px}.metric-value{font-size:1.43rem}.metric-head span:first-child{font-size:.83rem}.metric-hint{font-size:.78rem}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick-card{padding:13px}.quick-card b{font-size:.94rem}.dashboard-grid,.settings-grid{grid-template-columns:1fr}.support-strip{display:block;padding:19px}.support-phone{margin-top:15px;padding:13px}.workspace-page-heading{gap:10px}.workspace-page-heading h1{font-size:1.65rem}.workspace-page-heading .btn{font-size:.85rem;padding:8px 11px}.module-nav a{font-size:.82rem;padding:7px 10px}.module-summary{gap:7px}.summary-tile{padding:11px 9px}.summary-tile span{font-size:.76rem}.summary-tile strong{font-size:1.13rem}.manage-grid{display:flex;flex-direction:column-reverse;gap:13px}.manager-list,.manager-form{width:100%;padding:17px!important}.filter-field{flex:1 1 103px}.filter-field.filter-search{flex-basis:100%}.record-card{padding:13px}.settings-actions .btn{width:100%}.profile-card{flex-wrap:wrap}}
+@media print{body.print-manager header,body.print-manager .urgent,body.print-manager footer,body.print-manager .workspace-toolbar,body.print-manager .module-nav,body.print-manager .manager-form,body.print-manager .record-actions,body.print-manager .record-filters,body.print-manager button,body.print-manager .workspace-page-heading .btn{display:none!important}body.print-manager #plan{display:none!important}body.print-manager .view[hidden]{display:none!important}body.print-manager .manage-grid{display:block}body.print-manager .record-card{break-inside:avoid}}
+
+/* V4 — calm, accessible caregiver workspace */
+:root{--ink:#213f3d;--body:#334c49;--muted:#637a76;--teal:#2f7167;--teal-dark:#215e55;--mint:#e8f3ee;--bg:#f4f7f6;--line:#dce6e2;--shadow:0 2px 8px rgba(26,64,54,.035);--sidebar:246px;--radius:18px}
+html{scroll-padding-top:22px}body{padding-left:var(--sidebar);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65;font-size:15px;overflow-x:hidden}
+body>header{position:fixed;inset:0 auto 0 0;width:var(--sidebar);height:100dvh;background:#fff;border-right:1px solid var(--line);z-index:40;box-shadow:none}
+.head{height:100%;max-width:none;width:100%;display:flex;flex-flow:column nowrap;align-items:stretch;justify-content:flex-start;gap:0;margin:0;padding:24px 16px 16px}
+.head>.brand{display:flex;align-items:center;gap:11px;margin:0 4px 26px;font-size:1.33rem;letter-spacing:.01em;color:var(--ink);line-height:1.35}
+.brand small{font-size:.73rem;letter-spacing:.05em;margin-top:3px;font-weight:600;color:var(--muted)}
+.mark{width:43px;height:43px;border-radius:14px;background:var(--teal);color:#fff;box-shadow:none;display:grid;place-items:center;font-size:1.25rem;flex:none}
+.nav-version{font-size:.65rem;letter-spacing:.04em;font-weight:700;border:1px solid #cdded7;border-radius:5px;color:#4b7065;padding:1px 4px;align-self:center}
+.head nav{display:flex;flex-flow:column nowrap;align-items:stretch;gap:4px;overflow:auto;flex:1;min-height:0;margin:0 -5px;padding:0 5px 12px;scrollbar-width:thin;scrollbar-color:#d9e4df transparent}
+.nav-group{margin:17px 9px 5px;color:#748a83;font-size:.72rem;letter-spacing:.06em;font-weight:750}.nav-group:first-child{margin-top:0}
+.head nav a{font-weight:590;color:#405d55;display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid transparent;border-radius:10px;white-space:nowrap;text-decoration:none;line-height:1.55;min-height:40px;letter-spacing:0}
+.head nav a::after{display:none!important}.head nav a:hover{background:#f2f6f3;color:var(--teal-dark)}.head nav a[aria-current="page"]{background:#e5f0e9;color:#205f51;border-color:#d3e3d9;font-weight:760}
+.nav-icon{width:19px;height:23px;display:grid;place-items:center;font-size:1.1rem;line-height:1;font-weight:650;flex:none;font-family:system-ui,sans-serif}
+.sidebar-end{border-top:1px solid var(--line);padding:13px 2px 0;margin-top:auto;display:grid;gap:7px}
+.sidebar-end a{padding:7px 9px;border-radius:9px;font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:9px;text-decoration:none}
+.sidebar-end a:hover{background:#f1f5f2}.sidebar-end .sidebar-emergency{color:#9d4738;background:#fcf4ee}.sidebar-credit{font-size:.71rem;color:var(--muted);padding-left:9px;line-height:1.5}.head>.plan-link{display:none}.head .menu{display:none}
+.desktop-context{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1380px;padding:19px 30px 12px;margin:0 auto;color:#6b817b;font-size:.81rem}
+.desktop-context strong{color:#48675b;font-weight:700}.desktop-context .context-status{display:flex;align-items:center;gap:7px}.context-dot{height:7px;width:7px;background:#5f9b7b;border-radius:50%;display:inline-block}.context-status.storage-warn .context-dot{background:#ad5139}
+.urgent{background:transparent;border:0;max-width:1380px;margin:auto;padding:0 30px}.urgent .wrap{background:#fffaf4;border:1px solid #eddcc8;border-radius:10px;padding:9px 13px;max-width:none;font-size:.8rem;gap:8px;color:#765c40;min-height:0;line-height:1.5}
+.urgent b{font-size:.8rem;color:#7f5438}.urgent .urgent-dot{width:7px;height:7px;background:#be8a54}.urgent .call-em{background:#ede0c8;color:#634e33;min-height:30px;padding:3px 10px;border-radius:7px}
+.urgent a:not(.call-em){font-weight:700;color:#8c593d}
+main.wrap{max-width:1380px;padding:22px 30px 35px;margin:0 auto;min-height:68vh}
+h1,h2,h3{color:var(--ink);letter-spacing:-.025em}h1{font-weight:800}h2{font-weight:750}h3{font-weight:720}
+.page-intro{margin:0 0 25px}.page-intro h1{font-size:clamp(1.75rem,3vw,2.35rem);margin:2px 0 7px}.page-intro p{color:var(--muted);max-width:900px}
+.eyebrow{color:#638777;font-size:.74rem;letter-spacing:.09em;font-weight:750}
+.btn{border-radius:10px!important;min-height:42px;font-weight:700;font-size:.9rem;transition:background .15s,border-color .15s}.btn.primary{background:var(--teal-dark);border-color:var(--teal-dark);color:white;box-shadow:none}.btn.primary:hover{background:#174c44}.btn.secondary{background:#fff;border:1px solid #cfddd6;color:#35675c}.btn.secondary:hover{background:#eef5f1;text-decoration:none}.btn.small-btn{min-height:39px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b5864f!important;outline-offset:2px}
+.panel,.metric-card,.quick-card,.summary-tile,.entry-card,.resource-card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+.workbench-intro{padding:0;border:0;border-radius:0;background:transparent;align-items:center;margin:0 0 17px;gap:16px}
+.workbench-intro h1{font-size:clamp(1.75rem,3vw,2.45rem);line-height:1.35;letter-spacing:-.035em;margin:2px 0 5px}.workbench-intro p{color:var(--muted);font-size:.95rem}
+.today-box{border:1px solid var(--line);border-radius:13px;background:white;padding:10px 15px;min-width:140px;text-align:left;color:#688579;display:grid;gap:2px}.today-box strong{font-size:1.16rem;font-weight:770;font-variant-numeric:tabular-nums;color:var(--ink)}.today-box span:last-child{display:none}
+.workspace-toolbar{border-radius:12px;padding:10px 14px;gap:12px;margin-bottom:19px;background:#fff;box-shadow:none}.profile-selector{gap:9px}.profile-selector label{font-size:.8rem;color:#6c8077;font-weight:650}.profile-selector select{font-weight:700;border-radius:9px;background:#f8faf8;max-width:260px;min-height:40px}.workspace-toolbar a{font-size:.78rem;color:#6a8175;font-weight:600}.data-local{font-size:.76rem;color:#71867e}
+.metric-grid{gap:12px;margin-bottom:21px}.metric-card{padding:15px 16px;min-height:128px;gap:5px;border-radius:15px;text-decoration:none}.metric-card:hover{border-color:#b9d0c3;transform:translateY(-1px);text-decoration:none}.metric-head{font-size:.79rem;letter-spacing:.01em;color:#637b70;font-weight:650;gap:5px}.metric-icon{width:32px;height:32px;display:grid;place-items:center;background:#edf4ef;border-radius:10px;font-weight:750;color:#498171;font-size:1rem}.metric-value{font-size:clamp(1.45rem,2.6vw,2.05rem);font-weight:790;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1.2;overflow-wrap:anywhere;color:#22473e}.metric-hint{font-size:.75rem;line-height:1.45;color:#708479}
+.home-focus{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:15px;margin:0 0 22px}
+.focus-report{background:#e5f0e9;border:1px solid #cfdfd2;border-radius:18px;padding:19px 22px;position:relative;overflow:hidden;display:flex;gap:18px;justify-content:space-between;align-items:center;color:#3d6254;min-height:145px}
+.focus-report h2{font-size:1.33rem;margin:1px 0 6px}.focus-report p{font-size:.86rem;margin:0 0 12px;color:#4f7163;max-width:420px}.focus-report .btn{white-space:nowrap}.focus-report .focus-stat{min-width:105px;border-left:1px solid #c8dacf;padding-left:18px;display:grid;gap:1px}.focus-stat b{font-size:2rem;color:#2c6656;font-weight:780;line-height:1.2}.focus-stat small{font-size:.73rem;color:#58766a}
+.handoff-focus{background:#fff;border-color:#dce6df;min-height:145px}.handoff-focus h2{font-size:1.25rem}.handoff-focus .btn{background:#fff}
+.quick-section{margin:0 0 23px}.quick-section .section-title{margin:0 0 12px;align-items:center}.quick-section h2{font-size:1.17rem;line-height:1.3;letter-spacing:-.01em}.quick-grid{gap:10px;margin:0;grid-template-columns:repeat(5,minmax(0,1fr))}.quick-card{padding:13px 12px;gap:5px;border-radius:13px;min-height:118px;position:relative}.quick-card:hover{transform:translateY(-1px);border-color:#b8cdc2;text-decoration:none}.q-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;padding:0;margin:0 0 3px;font-size:.95rem;font-weight:750}.q-icon.teal{background:#e8f2ec;color:#3b7a65}.q-icon.rose{background:#f5e9e6;color:#a26153}.q-icon.blue{background:#e8eef5;color:#5a7796}.q-icon.orange{background:#f5eee2;color:#9b7c43}.quick-card b{font-size:.89rem;line-height:1.4;color:#2c4c42}.quick-card small{font-size:.72rem;line-height:1.45;color:#718379}.quick-card::after{content:"+";position:absolute;top:13px;right:12px;color:#739487;font-size:1.1rem;line-height:1}
+.dashboard-grid{gap:15px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}.dash-panel{padding:17px 18px;margin:0;min-height:205px;border-radius:16px}.dash-heading{border-bottom:1px solid #e8eeeb;margin-bottom:10px;padding-bottom:9px;gap:10px}.dash-heading h2{font-size:1.05rem;letter-spacing:0;margin:0}.dash-heading a{font-size:.78rem;white-space:nowrap}.dash-row{padding:10px 0;border-color:#e9eeeb}.dash-row strong{font-size:.91rem;line-height:1.45;color:var(--ink)}.dash-row small{font-size:.76rem}.dash-row .due-chip{font-size:.7rem}.dash-empty{padding:12px 8px;min-height:100px}.dash-empty p{font-size:.88rem;color:#7b8c83}.week-grid{gap:5px;margin:0 0 12px}.week-day{padding:7px 2px;border-radius:8px;background:#f5f8f6;border:1px solid #e5eee7}.week-day.today{background:#e6f0e9;border-color:#bcd8c9}.week-day b{font-size:1.05rem}.week-day em{font-size:.62rem}
+.support-strip{margin:23px 0 0;border-radius:16px;background:#eaf1ec;border:1px solid #d5e1d9;padding:19px 23px;gap:15px}.support-strip h2{font-size:1.3rem}.support-strip p{font-size:.89rem}
+.workspace-page-heading{margin:0 0 18px;align-items:center}.workspace-page-heading h1{font-size:clamp(1.65rem,3.1vw,2.25rem);line-height:1.3;margin:2px 0 5px}.workspace-page-heading p{font-size:.9rem;margin:0;color:var(--muted);max-width:840px}.workspace-page-heading .btn{margin:0}.module-nav{display:none}
+.module-summary{gap:12px;margin-bottom:17px}.summary-tile{padding:14px 17px;min-height:85px;border-radius:13px}.summary-tile span{font-size:.79rem;color:#6d8378}.summary-tile strong{font-size:1.5rem;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.manage-grid{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:16px;align-items:start}.manager-list,.manager-form{padding:19px;border-radius:16px}.manager-list .list-heading h2,.manager-form h2{font-size:1.14rem;line-height:1.3}.manager-form>p{font-size:.78rem;margin-bottom:14px;color:#789084}
+.record-filters{background:#f4f7f5;border:1px solid #e0e8e3;border-radius:12px;padding:11px;gap:9px}.filter-field label,.field label{font-weight:650;color:#527065;font-size:.8rem}.field input,.field textarea,.field select,.filter-field input,.filter-field select,.profile-selector select,.simple-form input,.report-controls input,.report-controls select,.handoff-fields input,.handoff-fields textarea{border:1px solid #cfded4;border-radius:9px;background:#fff;color:var(--ink);font-size:.9rem;line-height:1.4;min-height:43px;padding:10px 11px;width:100%;min-width:0;font-family:inherit}
+.field input:focus,.field textarea:focus,.field select:focus,.filter-field input:focus,.filter-field select:focus{outline-offset:0;border-color:#83a797}.field textarea{resize:vertical;min-height:94px}.field-row{gap:10px}.field{gap:5px}.managed-form{gap:12px}.field-help{font-size:.75rem}.record-card{border:1px solid #e0e9e3;border-radius:12px;padding:15px 14px;margin-bottom:9px;box-shadow:none}.record-top h3{font-size:.96rem;line-height:1.45;letter-spacing:0}.record-meta{color:#758880;font-size:.76rem}.record-content{font-size:.89rem;color:#405e53}.record-actions button{min-height:34px;border-radius:8px;font-size:.77rem;color:#477266}.record-actions .primary-action{background:#e8f2ec;color:#296750;border-color:#cfe0d6}.record-actions .danger-outline{color:#a45f54}.due-chip{border:1px solid #d9e7df;background:#eff4f0;color:#507162;border-radius:8px;font-size:.74rem}.due-chip.overdue{background:#fff2e3;border-color:#eddbc0;color:#8d6633}.due-chip.done{background:#e4f2e8;border-color:#d0e5d5;color:#337351}
+.health-disclaimer{font-size:.82rem;padding:12px 14px;border-radius:11px;margin-bottom:15px}
+.v4-mobile-close{display:none}.mobile-nav{display:none}.v4-toast{position:fixed;bottom:24px;right:24px;z-index:90;padding:14px 18px;background:#235c50;color:#fff;border-radius:12px;box-shadow:0 8px 26px #123b3226;max-width:min(420px,calc(100vw - 32px));font-size:.9rem}.v4-toast.error{background:#a25243}
+.report-controls{display:flex;align-items:end;flex-wrap:wrap;gap:13px;padding:15px 18px;margin:0 0 15px;border-radius:13px}.report-controls .field{flex:0 1 210px}.report-controls .controls-copy{flex:1;min-width:180px}.report-controls .controls-copy b{font-size:.93rem}.report-controls .controls-copy p{font-size:.78rem;margin:2px 0 0;color:var(--muted)}
+.report-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.report-actions .btn{white-space:nowrap}.report-card{padding:20px 22px;border-radius:16px;min-width:0}.report-card h2{font-size:1.1rem;margin:0 0 12px}.report-card h3{font-size:.92rem;letter-spacing:0;margin:14px 0 7px}.report-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 15px}.report-kpis .summary-tile{min-height:100px}.report-kpis .summary-tile strong{overflow-wrap:anywhere;font-size:1.45rem}
+.report-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:15px;align-items:start}.report-column{display:grid;gap:15px;min-width:0}
+.report-intro{padding:17px 19px;margin:0 0 15px;border-radius:15px;background:#e8f1eb;border:1px solid #d5e5d9}.report-intro h2{font-size:1.26rem;line-height:1.35;margin:0 0 5px}.report-intro p{margin:0;font-size:.87rem;color:#4b6c5d;overflow-wrap:anywhere}
+.report-lines{display:grid;gap:0}.report-line{border-bottom:1px solid #e7eee8;padding:11px 0;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}.report-line:last-child{border-bottom:0}.report-line>div{min-width:0}.report-line b{font-size:.9rem;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}.report-line small{display:block;color:#70837a;font-size:.76rem;margin-top:3px;overflow-wrap:anywhere}.report-line p{font-size:.84rem;line-height:1.6;margin:5px 0 0;color:#405b50;white-space:pre-wrap;overflow-wrap:anywhere}.report-empty{font-size:.86rem;color:#7c8f85;background:#f5f8f6;padding:13px;border-radius:10px;margin:0}
+.report-activity{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:10px 0}.activity-col{border-radius:9px;background:#f5f8f5;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 4px;font-size:.73rem;color:#70867a}.activity-col b{font-variant-numeric:tabular-nums;color:#315f50;font-size:.88rem}.activity-track{height:57px;display:flex;align-items:flex-end;justify-content:center;width:100%;max-width:22px}.activity-fill{width:100%;background:#78a891;border-radius:5px 5px 2px 2px;min-height:0}.activity-col small{font-size:.64rem;white-space:nowrap}
+.report-meta{font-size:.78rem;color:#6e8277;margin-top:10px}.report-chip{font-size:.73rem;display:inline-flex;align-items:center;white-space:nowrap;color:#3a765f;background:#e7f1e8;border-radius:8px;padding:3px 8px}
+.handoff-fields{display:grid;gap:13px}.handoff-fields label{font-size:.83rem;font-weight:650;color:#4b7063}.handoff-fields textarea{min-height:110px;resize:vertical}.handoff-note{font-size:.77rem;color:#768a7e;margin:0}.handoff-footer{padding:15px 17px;margin-top:15px;background:#fff;border:1px solid var(--line);border-radius:13px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}.handoff-footer p{font-size:.76rem;color:var(--muted);margin:0;max-width:550px}
+footer{background:#edf2ef;border-top:1px solid var(--line);color:#5d7769;margin:0}footer .wrap{max-width:1380px;padding-left:30px;padding-right:30px}.foot{padding-top:25px;padding-bottom:16px;gap:20px}.foot .brand{font-size:1rem}.foot .mark{width:32px;height:32px;border-radius:10px}.foot p,.foot a,.foot span,.fine{font-size:.8rem}.designer-credit{font-size:.76rem!important}.fine{padding-bottom:20px}
+@media(min-width:1600px){:root{--sidebar:260px}main.wrap,.desktop-context,.urgent{max-width:1420px}}
+@media(max-width:1170px) and (min-width:901px){:root{--sidebar:220px}main.wrap{padding:20px 23px 30px}.desktop-context{padding-left:23px;padding-right:23px}.urgent{padding:0 23px}.head{padding-left:11px;padding-right:11px}.head>.brand{font-size:1.2rem;gap:8px}.head .mark{width:38px;height:38px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-focus{grid-template-columns:1fr 1fr}.focus-report{padding:15px}.focus-report .focus-stat{display:none}.report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.manage-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+@media(max-width:900px){body{padding-left:0;padding-bottom:72px}.desktop-context{display:none}body>header{position:sticky;top:0;inset:auto;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line);z-index:40}.head{padding:11px 16px;display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;height:auto;gap:9px}.head>.brand{font-size:1.1rem;margin:0;gap:9px}.head .mark{width:37px;height:37px;border-radius:10px}.head .brand small{font-size:.67rem}.head .menu{display:flex;align-items:center;justify-content:center;min-height:42px;padding:7px 13px;border:1px solid #d8e4dc;background:#f8faf8;color:var(--teal-dark);border-radius:10px;font-size:.84rem;margin-left:auto}.head nav{display:none;order:10;max-height:calc(100dvh - 83px);width:100%;margin:0;padding:7px 0 15px;flex:0 0 100%;overflow:auto}.head nav.open{display:flex;flex-direction:column;align-items:stretch}.head nav a{min-height:44px}.sidebar-end{display:none}.urgent{padding:10px 16px 0}.urgent .wrap{font-size:.73rem;padding:7px 10px;flex-wrap:wrap;gap:6px}.urgent .wrap>span:not(.urgent-dot){flex:1}.urgent .call-em{min-height:29px}.urgent b{font-size:.75rem}.urgent a:not(.call-em){font-size:.76rem}.urgent .urgent-dot{display:none}
+ main.wrap{padding:17px 16px 24px}.mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #dce7df;box-shadow:0 -2px 14px #183b3110;z-index:35;padding:6px 5px max(6px,env(safe-area-inset-bottom));gap:2px}.mobile-nav a,.mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:4px 2px;border:0;background:transparent;border-radius:9px;color:#71867a;text-decoration:none;font-size:.72rem;font-weight:650;cursor:pointer}.mobile-nav a .nav-icon,.mobile-nav button .nav-icon{height:22px;font-size:1.05rem}.mobile-nav a[aria-current="page"]{background:#e7f1e9;color:#28634f;font-weight:750}.v4-toast{bottom:77px;right:12px}.head .nav-version{display:none}
+ .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric-card{min-height:112px;padding:12px}.metric-value{font-size:1.65rem}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-focus{gap:12px}.focus-report{padding:16px;gap:9px}.focus-report .focus-stat{display:none}.dashboard-grid{gap:12px}.manage-grid{display:flex;flex-direction:column;gap:13px}.manager-list,.manager-form{width:100%;padding:16px}.manager-form:not(.mobile-open){display:none}.manager-form.mobile-open{order:-1}.v4-mobile-close{display:inline-flex}.record-actions button{min-height:41px}.workspace-page-heading .btn{display:none}.report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.report-grid{grid-template-columns:1fr}.report-controls .controls-copy{flex:1 1 100%}.report-controls .field{flex:1 1 140px}.report-actions{flex:1 1 auto}footer .wrap{padding-left:16px;padding-right:16px}
+}
+@media(max-width:560px){.workbench-intro{align-items:flex-start;gap:10px;flex-wrap:nowrap;margin:0 0 14px}.workbench-intro h1{font-size:1.62rem}.workbench-intro p{font-size:.82rem}.today-box{min-width:0;flex:none;padding:6px 9px;gap:0;font-size:.69rem;display:grid}.today-box strong{font-size:.88rem}.today-box span:first-child{font-size:.73rem}.profile-selector{flex:1;width:100%;gap:7px}.profile-selector select{max-width:170px;min-width:110px;flex:1}.workspace-toolbar{padding:9px 11px;margin-bottom:14px}.data-local{font-size:.71rem}.metric-grid{margin-bottom:15px}.metric-value{font-size:1.48rem}.metric-card{min-height:105px;gap:4px}.metric-icon{width:27px;height:27px;font-size:.8rem}.metric-head{font-size:.75rem}.metric-hint{font-size:.69rem}.home-focus{grid-template-columns:1fr;gap:9px;margin-bottom:17px}.focus-report{min-height:0;padding:13px 15px;align-items:center}.focus-report h2{font-size:1.16rem}.focus-report p{font-size:.78rem;margin-bottom:8px}.focus-report .focus-stat{display:grid;min-width:70px;padding-left:12px}.focus-stat b{font-size:1.55rem}.handoff-focus .focus-stat{display:none}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quick-card{min-height:99px;padding:11px}.quick-card b{font-size:.88rem}.quick-card small{font-size:.72rem}.quick-section{margin-bottom:16px}.dashboard-grid{grid-template-columns:1fr}.dash-panel{min-height:0;padding:15px}.module-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.summary-tile{padding:11px 9px;min-height:74px}.summary-tile strong{font-size:1.1rem;overflow-wrap:anywhere}.summary-tile span{font-size:.69rem;line-height:1.45}.report-card{padding:16px}.report-kpis .summary-tile strong{font-size:1.3rem}.report-kpis .summary-tile{min-height:80px}.report-actions{width:100%}.report-actions>*{flex:1}.activity-col{padding:6px 2px}.activity-col small{font-size:.59rem}.support-strip{padding:16px}.support-strip .support-phone{width:auto}.foot{grid-template-columns:1fr;gap:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{body.print-report #report.print-v4-active{display:block!important}body.print-report #plan{display:none!important}body{padding:0!important;background:#fff}.desktop-context,.mobile-nav,.v4-toast{display:none!important}body.print-report header,body.print-report .urgent,body.print-report footer,body.print-report .workspace-toolbar,body.print-report .report-controls,body.print-report .report-actions,body.print-report .handoff-footer,body.print-report .workspace-page-heading .btn{display:none!important}body.print-report .view:not(.print-v4-active){display:none!important}body.print-report .view.print-v4-active{display:block!important}body.print-report .report-grid{display:block}body.print-report .report-card,body.print-report .report-intro{margin-bottom:12px;box-shadow:none;break-inside:avoid;print-color-adjust:exact}body.print-report .report-column{display:block}body.print-report .report-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}body.print-report .handoff-fields{display:none!important}body.print-report .report-kpis .summary-tile{box-shadow:none}body.print-report .report-card .report-line{break-inside:avoid}}
+/* Final readability and compact hierarchy checks */
+html{scroll-behavior:auto}
+body{font-size:16px}
+.head nav a{font-size:.92rem;padding:7px 10px;line-height:1.5;min-height:37px}
+.nav-group{margin-top:12px;margin-bottom:3px;font-size:.76rem}
+.head>.brand{margin-bottom:19px}
+.profile-selector{flex:1 1 auto;flex-flow:row nowrap;min-width:0;gap:10px}
+.profile-selector select{width:auto;min-width:170px;max-width:280px;flex:0 1 auto}
+.profile-selector label,.profile-selector a{white-space:nowrap;flex:none;width:auto}
+.profile-selector label,.workspace-toolbar a,.metric-head,.field label,.filter-field label,.report-controls .controls-copy b,.handoff-fields label,.summary-tile span{font-size:.875rem}
+.data-local,.metric-hint,.quick-card small,.record-meta,.dash-row small,.report-line small,.report-meta,.report-controls .controls-copy p,.handoff-note{font-size:.81rem}
+.btn,.record-actions button,.due-chip{font-size:.875rem}
+.quick-card b,.dash-row strong,.report-line b,.record-top h3{font-size:.94rem}
+.quick-card{min-height:112px}
+.report-line p,.record-content{font-size:.92rem}
+.urgent .wrap,.urgent b{font-size:.825rem}
+h1[tabindex="-1"]:focus:not(:focus-visible),h2[tabindex="-1"]:focus:not(:focus-visible){outline:none}
+@media(max-width:900px){
+ body>header{inset:0 auto auto auto;top:0}
+ .head>.brand{margin:0}
+ .head nav a{min-height:44px;width:100%}
+ .manager-form.mobile-open{scroll-margin-top:80px}
+ .profile-selector{width:auto;flex:1 1 auto;gap:7px}
+ .profile-selector select{flex:0 1 auto;width:auto;max-width:230px}
+ .mobile-nav a,.mobile-nav button{font-size:.78rem}
+}
+@media(max-width:560px){
+ .profile-selector{flex:1 1 100%;width:100%;min-width:0;gap:7px}
+ .profile-selector select{flex:1 1 auto;min-width:80px;max-width:none;width:auto}
+ .profile-selector label,.workspace-toolbar a{font-size:.8rem}
+ .data-local{font-size:.76rem;line-height:1.4}
+ .metric-head{font-size:.8rem}.metric-hint{font-size:.75rem}.metric-card{min-height:115px}
+ .summary-tile span{font-size:.76rem}
+ .quick-card b{font-size:.9rem}.quick-card small{font-size:.8rem}.quick-card{min-height:107px}
+ .activity-col small{font-size:.69rem}
+ .focus-report p{font-size:.85rem}.urgent .wrap{font-size:.76rem}.report-actions .btn{font-size:.83rem}
+}
+
+
+/* Emergency guidance sits after main content, above footer. */
+.urgent{margin-bottom:20px}
+</style></head>
+<body>
+<a class="skip" href="#main" onclick="event.preventDefault();document.querySelector('.view:not([hidden]) h1').setAttribute('tabindex','-1');document.querySelector('.view:not([hidden]) h1').focus()">跳至主要內容</a>
+<header><div class="head"><a class="brand" href="#guide" aria-label="陪你一起-家庭照顧管理平台首頁"><span class="mark">陪</span><span>陪你一起<small>家庭照顧管理平台</small></span><span class="nav-version">4.0</span></a><button class="menu" aria-expanded="false" aria-controls="nav">☰ 選單</button><nav id="nav" aria-label="主要導覽"><div class="nav-group">開始照顧</div><a href="#guide" data-nav="guide"><span class="nav-icon" aria-hidden="true">▱</span><span>照顧指南</span></a><div class="nav-group">管理工作台</div><a href="#home" data-nav="home"><span class="nav-icon" aria-hidden="true">⌂</span><span>工作台</span></a><div class="nav-group">日常照顧</div><a href="#journal" data-nav="journal"><span class="nav-icon" aria-hidden="true">▤</span><span>照顧日誌</span></a><a href="#health" data-nav="health"><span class="nav-icon" aria-hidden="true">＋</span><span>健康紀錄</span></a><a href="#tasks" data-nav="tasks"><span class="nav-icon" aria-hidden="true">✓</span><span>家庭分工</span></a><a href="#appointments" data-nav="appointments"><span class="nav-icon" aria-hidden="true">◷</span><span>回診提醒</span></a><a href="#expenses" data-nav="expenses"><span class="nav-icon" aria-hidden="true">＄</span><span>照顧支出</span></a><div class="nav-group">洞察與協作</div><a href="#report" data-nav="report"><span class="nav-icon" aria-hidden="true">▥</span><span>照顧週報</span></a><a href="#handoff" data-nav="handoff"><span class="nav-icon" aria-hidden="true">⇄</span><span>家庭交接</span></a><div class="nav-group">照顧資源</div><a href="#assessment" data-nav="assessment"><span class="nav-icon" aria-hidden="true">◎</span><span>需求盤點</span></a><a href="#plan" data-nav="plan"><span class="nav-icon" aria-hidden="true">☷</span><span>我的清單</span></a><a href="#resources" data-nav="resources"><span class="nav-icon" aria-hidden="true">◇</span><span>資源申請</span></a><a href="#self" data-nav="self"><span class="nav-icon" aria-hidden="true">♡</span><span>照顧自己</span></a><div class="nav-group">設定</div><a href="#settings" data-nav="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span>資料管理</span></a><a href="#emergency" data-nav="emergency"><span class="nav-icon" aria-hidden="true">!</span><span>緊急處理</span></a><a href="#sources" data-nav="sources"><span class="nav-icon" aria-hidden="true">ⓘ</span><span>資料與使用說明</span></a></nav><a class="plan-link" href="#plan" aria-hidden="true" tabindex="-1">我的清單 <span id="headCount">0</span></a><div class="sidebar-end"><a href="tel:119" class="sidebar-emergency"><span class="nav-icon" aria-hidden="true">!</span> 緊急求助 119</a><div class="sidebar-credit">讓我們一起守護家人<br>設計者：TOM CHEN</div></div></div></header>
+<div class="desktop-context"><span>家庭照顧管理平台 <span aria-hidden="true">／</span> <strong id="contextTitle">照顧指南</strong></span><span class="context-status" id="contextStatus"><span class="context-dot"></span><span id="contextStatusText">資料僅儲存在本機</span></span></div>
+<main id="main" class="wrap">
+<section id="home" class="view" hidden>
+ <div class="workbench-intro">
+  <div><h1>家庭照顧工作台</h1><p>讓我們一起守護家人。</p></div>
+  <div class="today-box"><span id="todayWeekday">今天</span><strong id="todayDate">—</strong><span>台灣時間</span></div>
+ </div>
+ <div class="workspace-toolbar" data-profile-toolbar></div>
+ <div id="storageNotice" class="storage-banner" role="status"></div>
+ <div class="metric-grid" id="workMetrics"></div>
+  <div class="quick-section"><div class="section-title"><div><h2>快速新增</h2></div><a href="#settings" class="simple-link">資料管理與備份</a></div><div class="quick-grid">
+   <a href="#journal" class="quick-card" data-quick="journal"><span class="q-icon teal">▤</span><b>每日照顧日誌</b><small>飲食、睡眠與生活觀察</small></a>
+   <a href="#health" class="quick-card" data-quick="health"><span class="q-icon rose">＋</span><b>健康變化紀錄</b><small>量測數值與症狀備註</small></a>
+   <a href="#tasks" class="quick-card" data-quick="tasks"><span class="q-icon blue">✓</span><b>家庭分工</b><small>負責人、期限與待辦</small></a>
+   <a href="#appointments" class="quick-card" data-quick="appointments"><span class="q-icon orange">◷</span><b>回診提醒</b><small>日期、陪診及準備事項</small></a>
+   <a href="#expenses" class="quick-card" data-quick="expenses"><span class="q-icon teal">＄</span><b>照顧支出</b><small>費用、補助及月度統計</small></a>
+ </div></div>
+<div class="home-focus"><section class="focus-report"><div><h2>照顧週報</h2><p>將七天的照顧、健康與支出紀錄整理為可討論的摘要。</p><a href="#report" class="btn primary small-btn">查看本週週報</a></div><div class="focus-stat"><small>近七天紀錄</small><b id="homeWeekCount">0</b><small>筆生活／健康紀錄</small></div></section><section class="focus-report handoff-focus"><div><h2>家庭交接</h2><p>集中待辦、回診與生活觀察，接手照顧更清楚。</p><a href="#handoff" class="btn secondary small-btn">整理交接內容</a></div></section></div>
+ <div class="dashboard-grid">
+  <section class="panel dash-panel"><div class="dash-heading"><h2>家庭分工待辦</h2><a href="#tasks">管理分工</a></div><div id="dashboardTasks"></div></section>
+  <section class="panel dash-panel"><div class="dash-heading"><h2>近期回診</h2><a href="#appointments">查看行程</a></div><div id="dashboardAppointments"></div></section>
+  <section class="panel dash-panel"><div class="dash-heading"><h2>近 7 天照顧紀錄</h2><a href="#journal">查看日誌</a></div><div id="weekActivity"></div><div id="dashboardRecords"></div></section>
+  <section class="panel dash-panel"><div class="dash-heading"><h2>本月照顧支出</h2><a href="#expenses">支出明細</a></div><div id="dashboardExpenses"></div></section>
+ </div>
+ <div class="support-strip"><div><span class="eyebrow">遇到照顧難題？</span><h2>你不是一個人。</h2><p>回到原有照顧指南，或完成需求盤點，找到適合家庭的下一步行動。</p><div class="actions"><a class="btn primary" href="#assessment">開始需求盤點</a><a class="btn secondary" href="#guide">瀏覽完整照顧指南</a></div></div><div class="support-phone"><span>長照服務專線</span><strong>1966</strong><a href="tel:1966">電話諮詢</a></div></div>
+</section>
+<section id="journal" class="view" hidden>
+ <div class="workspace-page-heading"><div><span class="eyebrow">家庭照顧工作台</span><h1>每日照顧日誌</h1><p>記下每天的照顧內容與生活觀察，讓家人交接時更有依據。</p></div><a class="btn secondary" href="#home">回工作台</a></div>
+ <div class="workspace-toolbar" data-profile-toolbar></div><div class="module-nav" data-work-nav></div>
+ <div id="journalSummary" class="module-summary"></div><div class="manage-grid"><div class="panel manager-list"><div class="list-heading"><h2>照顧紀錄</h2><button class="btn secondary small-btn" data-new="journal">新增日誌</button></div><div id="journalFilters" class="record-filters"></div><div id="journalList" class="record-list"></div></div><div class="panel manager-form" id="journalFormPanel"></div></div>
+</section>
+<section id="health" class="view" hidden>
+ <div class="workspace-page-heading"><div><span class="eyebrow">家庭照顧工作台</span><h1>健康變化紀錄</h1><p>按日期記錄實際量測值、症狀與變化，供回診時與醫療團隊討論。</p></div><a class="btn secondary" href="#home">回工作台</a></div>
+ <div class="workspace-toolbar" data-profile-toolbar></div><div class="module-nav" data-work-nav></div>
+ <div class="health-disclaimer"><b>紀錄工具不是診斷或警報系統。</b> 不會判讀數值或提供用藥建議。如果有緊急狀況，<a href="#emergency">請依緊急處理指引求助</a>。</div>
+ <div id="healthSummary" class="module-summary"></div><div class="manage-grid"><div class="panel manager-list"><div class="list-heading"><h2>健康量測與觀察</h2><button class="btn secondary small-btn" data-new="health">新增紀錄</button></div><div id="healthFilters" class="record-filters"></div><div id="healthList" class="record-list"></div></div><div class="panel manager-form" id="healthFormPanel"></div></div>
+</section>
+<section id="tasks" class="view" hidden>
+ <div class="workspace-page-heading"><div><span class="eyebrow">家庭照顧工作台</span><h1>家庭分工</h1><p>建立清楚的工作內容、負責人及期限，避免照顧責任只落在一個人身上。</p></div><a class="btn secondary" href="#home">回工作台</a></div>
+ <div class="workspace-toolbar" data-profile-toolbar></div><div class="module-nav" data-work-nav></div>
+ <div id="tasksSummary" class="module-summary"></div><div class="manage-grid"><div class="panel manager-list"><div class="list-heading"><h2>分工清單</h2><button class="btn secondary small-btn" data-new="tasks">新增分工</button></div><div id="tasksFilters" class="record-filters"></div><div id="tasksList" class="record-list"></div></div><div class="panel manager-form" id="tasksFormPanel"></div></div>
+ <div class="panel share-note"><h3>讓分工成為可以討論的共識</h3><p>目前是單機家庭分工，不會通知或同步給家人。可下載目前照顧對象的分工清單，討論誰負責、何時完成、誰可備援。</p><button class="btn secondary" id="exportTasks">下載分工清單</button></div>
+</section>
+<section id="appointments" class="view" hidden>
+ <div class="workspace-page-heading"><div><span class="eyebrow">家庭照顧工作台</span><h1>回診提醒</h1><p>整理回診日期、醫療院所、陪診安排與要詢問的事情。</p></div><a class="btn secondary" href="#home">回工作台</a></div>
+ <div class="workspace-toolbar" data-profile-toolbar></div><div class="module-nav" data-work-nav></div>
+ <div class="health-disclaimer info-note"><b>提醒方式：</b> 工作台顯示即將到來的行程。可下載個別行程的 .ics 檔並匯入手機或電腦行事曆；實際提醒以行事曆設定為準，本網站不會在關閉後發送通知。</div>
+ <div id="appointmentsSummary" class="module-summary"></div><div class="manage-grid"><div class="panel manager-list"><div class="list-heading"><h2>回診與照護行程</h2><button class="btn secondary small-btn" data-new="appointments">新增回診</button></div><div id="appointmentsFilters" class="record-filters"></div><div id="appointmentsList" class="record-list"></div></div><div class="panel manager-form" id="appointmentsFormPanel"></div></div>
+</section>
+<section id="expenses" class="view" hidden>
+ <div class="workspace-page-heading"><div><span class="eyebrow">家庭照顧工作台</span><h1>照顧支出管理</h1><p>把每一筆照顧費用與實際已領補助／退費分開整理，方便家庭討論與核對。</p></div><a class="btn secondary" href="#home">回工作台</a></div>
+ <div class="workspace-toolbar" data-profile-toolbar></div><div class="module-nav" data-work-nav></div>
+ <div id="expensesSummary" class="module-summary"></div>
+ <div class="manage-grid"><div class="panel manager-list"><div class="list-heading"><h2>支出明細</h2><button class="btn secondary small-btn" data-new="expenses">新增支出</button></div><div id="expensesFilters" class="record-filters"></div><div id="expenseChart" class="expense-chart"></div><div id="expensesList" class="record-list"></div><div class="record-export"><button class="btn secondary" id="exportExpenses">下載目前篩選明細 CSV</button></div></div><div class="panel manager-form" id="expensesFormPanel"></div></div>
+</section>
+<section id="report" class="view" hidden>
+  <div class="workspace-page-heading"><div><span class="eyebrow">照顧洞察</span><h1>照顧週報</h1><p>用七天的實際紀錄回顧照顧情況，為家庭討論與回診準備資料。</p></div><a class="btn secondary" href="#home">回工作台</a></div>
+  <div class="workspace-toolbar" data-profile-toolbar></div>
+  <div class="panel report-controls"><div class="controls-copy"><b>週報期間</b><p>選擇結束日，自動整理包含該日在內的七天紀錄。</p></div><div class="field"><label for="reportEnd">結束日期</label><input id="reportEnd" type="date" min="1900-01-07"></div><div class="report-actions"><button class="btn secondary" id="reportPrev">上一週</button><button class="btn secondary" id="reportNow">最近七天</button><button class="btn primary" id="reportDownload">下載週報</button><button class="btn secondary" id="reportPrint">列印</button></div></div>
+  <div id="reportContent"></div>
+  <p class="report-meta">週報為本機規則式整理，不會上傳資料、診斷疾病或判定健康風險。分工與回診狀態為目前紀錄的狀態，不代表當時完成時間。</p>
+</section>
+<section id="handoff" class="view" hidden>
+  <div class="workspace-page-heading"><div><span class="eyebrow">家庭協作</span><h1>家庭交接</h1><p>整理需要接手的事項、近期生活與健康觀察，減少重複說明。</p></div><a class="btn secondary" href="#home">回工作台</a></div>
+  <div class="workspace-toolbar" data-profile-toolbar></div>
+  <div class="panel report-controls"><div class="controls-copy"><b>交接範圍</b><p>包含選定天數的紀錄、全部未完成分工及近期回診。</p></div><div class="field"><label for="handoffDays">回顧天數</label><select id="handoffDays"><option value="1">今天</option><option value="3" selected>最近三天</option><option value="7">最近七天</option></select></div></div>
+  <div class="report-grid"><div class="report-column"><div id="handoffContent"></div></div><div class="report-column"><section class="panel report-card"><h2>補充交接事項</h2><div class="handoff-fields"><div class="field"><label for="handoffTo">接手照顧者（暱稱）</label><input id="handoffTo" maxlength="40" placeholder="例如：弟弟、家人 A"></div><div class="field"><label for="handoffBy">交接人（暱稱）</label><input id="handoffBy" maxlength="40" placeholder="例如：女兒、家人 B"></div><div class="field"><label for="handoffNote">需要接手的人知道什麼？</label><textarea id="handoffNote" maxlength="1800" placeholder="例如：今晚由誰陪伴、明天的交通與回診準備。"></textarea></div><p class="handoff-note">補充欄位只在本頁暫存；請下載或複製交接內容留存。切換照顧對象後會清空，避免混淆不同家人的資訊。</p></div></section>
+  <section class="panel report-card"><h2>預覽與分享</h2><p class="report-meta">文字預覽會隨欄位更新。傳送前請確認內容並取得家人同意。</p><textarea id="handoffPreview" aria-label="交接文字預覽" readonly rows="11" style="width:100%;border:1px solid #d0dfd5;border-radius:10px;padding:12px;background:#f7faf7;color:#385a4c;font:inherit;font-size:.8rem;resize:vertical"></textarea><div class="report-actions" style="margin-top:10px"><button id="copyHandoff" class="btn primary">複製交接文字</button><button id="downloadHandoff" class="btn secondary">下載文字檔</button></div><p id="handoffFeedback" class="form-feedback" role="status"></p></section></div></div>
+  <div class="handoff-footer"><p>交接內容依紀錄生成，並非即時同步、醫療建議或通知。匯出的資料未加密，請妥善保管。</p><a class="btn secondary" href="#tasks">前往家庭分工</a></div>
+</section>
+
+<section id="settings" class="view" hidden>
+ <div class="workspace-page-heading"><div><span class="eyebrow">資料管理</span><h1>照顧對象與資料備份</h1><p>可為不同家人建立分開的照顧資料，並保留屬於自己的備份。</p></div><a class="btn secondary" href="#home">回工作台</a></div>
+ <div class="workspace-toolbar" data-profile-toolbar></div><div class="module-nav" data-work-nav></div>
+ <div class="settings-grid">
+ <div class="panel"><h2>照顧對象</h2><p class="muted">建議只使用暱稱，如「爸爸」、「媽媽」；不需填寫身分證、地址或完整病歷。</p><div id="profileList" class="profile-list"></div><form id="newProfileForm" class="simple-form"><label for="profileName">新增照顧對象暱稱</label><div class="inline-form"><input id="profileName" name="name" maxlength="24" placeholder="例如：爸爸" required><button class="btn primary" type="submit">新增</button></div></form><p class="form-feedback" id="profileFeedback" role="status"></p></div>
+ <div class="panel"><h2>本機資料備份</h2><p>照顧紀錄儲存在目前瀏覽器。未登入、不會上傳，也不會跨裝置共享。V4.0 沿用 V3.0 資料格式，可匯入 V3.0 備份。不同 HTML 檔案可能使用不同的瀏覽器儲存空間，建議先在 V3.0 匯出備份，再於此匯入。</p><div class="privacy-box"><b>請留意隱私</b><p>資料與備份可能含有健康、照顧與費用資訊；未加密，請勿在共用電腦保存或公開分享。備份可用於之後匯入；請自行妥善保存。</p></div><div class="settings-actions"><button class="btn primary" id="backupData">下載 3.0 資料備份</button><label class="btn secondary upload-label" for="importData">匯入備份 JSON</label><input type="file" id="importData" accept=".json,application/json" class="file-hidden"></div><p class="muted">匯入經確認後會取代本機全部 3.0 紀錄，不影響原有 2.0 知識指南／需求盤點清單。</p><p class="form-feedback" id="backupFeedback" role="status"></p></div>
+ <div class="panel"><h2>體驗示範</h2><p>新增一個獨立的示範照顧對象，使用虛構資料探索工作台；不會修改真實照顧紀錄。</p><button class="btn secondary" id="loadExample">建立示範資料</button><p class="form-feedback" id="demoFeedback" role="status"></p></div>
+ </div>
+</section>
+
+<section id="guide" class="view">
+<div class="hero">
+<div class="hero-copy"><div class="eyebrow v2-intro">給每一位家庭照顧者 <span class="v2-tag">4.0</span></div><h1>照顧的路，<br>不必一個人走。</h1><p>從發現長輩有變化的那一天開始，理解現在、準備下一步，用更安心的方式陪伴彼此。</p><div class="actions"><a class="btn primary" href="#assessment">開始照顧需求盤點</a><a class="btn secondary" href="#stage">找到我的照顧階段</a><a class="btn secondary" href="#home">進入照顧工作台</a></div></div>
+<div class="hero-side"><div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill1"></div><div class="hill hill2"></div><div class="figure elder"><i class="hair"></i><i class="headshape"></i><i class="bodyshape"></i></div><div class="figure carer"><i class="hair"></i><i class="headshape"></i><i class="bodyshape"></i></div><div class="art-message">讓我們一起守護家人</div></div><div class="hero-contact"><span class="phone-icon">☎</span><div><small>台灣長照服務專線</small><strong>1966</strong></div><a href="tel:1966" class="btn light">立即諮詢</a></div></div>
+</div>
+<div class="assessment-feature"><div><span class="eyebrow">從需求到行動</span><h2>不知道下一步該做什麼？</h2><p>完成家庭照顧需求盤點，依照長輩的生活情況與家人的支持能力，取得個人化行動建議及資源清單。</p><a href="#assessment" class="btn primary">開始 3–5 分鐘盤點</a></div><div class="feature-preview"><div class="preview-line"><span>✓</span>安全與生活能力</div><div class="preview-line"><span>✓</span>家庭支援與照顧負荷</div><div class="preview-line"><span>✓</span>優先行動、服務與家庭分工</div><p>非醫療診斷與長照資格評估，答案不會上傳。</p></div></div>
+<div class="section-title"><div><div class="eyebrow">從現在開始</div><h2>你目前最需要什麼？</h2></div><p>循著需求找到實用的照顧資訊。</p></div>
+<div class="entry-grid">
+<a class="entry" href="#stage"><span class="entry-icon teal">⌖</span><h3>了解照顧階段</h3><p>初次發現、確診、照顧需求逐漸增加，到後期與舒適照護。</p><span class="entry-link">查看階段與準備</span></a>
+<a class="entry" href="#daily"><span class="entry-icon orange">⌂</span><h3>處理生活難題</h3><p>吃飯、穿衣、洗澡、如廁、居家安全、外出與作息。</p><span class="entry-link">查看食衣住行</span></a>
+<a class="entry" href="#resources"><span class="entry-icon blue">＋</span><h3>申請照顧資源</h3><p>長照服務、日照、喘息、輔具、外籍看護與社會支持。</p><span class="entry-link">查看申請流程</span></a>
+<a class="entry" href="#faq"><span class="entry-icon rose">?</span><h3>遇到突發問題</h3><p>拒絕照顧、重複問話、走失、夜間混亂與其他常見情境。</p><span class="entry-link">搜尋問題解方</span></a>
+</div>
+<div class="home-bottom"><div class="panel care-note"><div class="eyebrow">照顧者也需要被照顧</div><h2>留一點空間給自己。</h2><p>愛家人不等於必須獨力完成所有事情。從安排替手、分工與休息開始。</p><a href="#self" class="btn secondary">照顧者支持指南</a></div><div class="panel progress-home"><h3>我的照顧準備清單</h3><p>用小步驟把不確定變成可行動的準備。</p><div class="progress"><i id="homeBar"></i></div><p id="homeProgress">尚未開始</p><a href="#plan" class="btn primary">管理我的待辦</a></div></div>
+</section>
+<section id="assessment" class="view" hidden>
+  <div class="page-intro assess-intro"><span class="eyebrow">家庭照顧需求盤點</span><h1>下一步，照顧該怎麼安排？</h1><p>依現在實際遇到的生活困難，整理照顧重點與可詢問的資源。不評定失智分期、長照等級或補助資格。</p></div>
+  <div id="assessmentStart" class="assessment-layout">
+    <div class="panel assess-welcome">
+      <span class="assess-symbol">✓</span><h2>建立我的照顧行動計畫</h2><p class="assess-lead">約 3–5 分鐘。從安全、生活自主性、日常挑戰到家庭支援，完成後會依你選的情境產生優先行動與資源指南。</p>
+      <div class="assess-feature-list"><div><span>01</span><b>先確認需要立即協助的情況</b></div><div><span>02</span><b>找出日常照顧的實際困難</b></div><div><span>03</span><b>盤點家庭人力與支持資源</b></div><div><span>04</span><b>取得專屬的照顧行動清單</b></div></div>
+      <button class="btn primary assess-start-btn" id="beginAssessment">開始盤點</button><p class="privacy-note">不需要姓名、身分證、病歷或聯絡資料。答案只在本頁記憶體暫存，不上傳、不自動儲存。關閉或重新整理頁面後即消失。</p>
+    </div>
+    <aside class="panel assess-aside"><h3>這不是失智症測驗</h3><p>失智與高齡照顧都有個別差異，以下盤點是協助家庭準備與專業團隊討論的工具，不是醫療判斷。</p><div class="mini-divider"></div><h3>需要立即協助？</h3><p>嚴重嗆咳無法呼吸、難以喚醒、疑似中風等急症請立即打 119；走失請打 110。</p><a href="#emergency" class="btn secondary">緊急處理指引</a></aside>
+  </div>
+  <div id="assessmentWizard" class="assessment-layout" hidden>
+    <div class="panel wizard-main">
+      <div class="wizard-top"><span class="eyebrow" id="stepLabel">第 1 步，共 4 步</span><span class="wizard-progress-label" id="wizardStatus"></span></div>
+      <div class="progress wizard-progress"><i id="wizardBar"></i></div>
+      <div id="stepQuestions"></div>
+      <div id="safetyGate" role="alert" hidden></div>
+      <p class="validation-msg" id="wizardError" role="alert"></p>
+      <div class="wizard-actions"><button id="assessmentBack" class="btn secondary">上一步</button><button id="assessmentNext" class="btn primary">繼續</button></div>
+    </div>
+    <aside class="panel wizard-aside"><h3>盤點流程</h3><div id="wizardSteps"></div><div class="mini-divider"></div><p class="muted">不清楚答案時，可選「不確定」。請依目前生活情況填答，不必猜測失智程度。</p><button id="quitAssessment" class="btn secondary">離開盤點</button></aside>
+  </div>
+  <div id="assessmentResult" hidden></div>
+</section>
+
+<section id="stage" class="view" hidden><div class="page-intro"><span class="eyebrow">照顧旅程</span><h1>找到目前的照顧需求</h1><p>以下是依生活功能設計的照顧情境，不是診斷或病程量表。各階段可能重疊，也可能因疾病或環境而變動。</p></div><div id="stageTabs" class="stage-tabs" role="group" aria-label="照顧情境"></div><div id="stageContent" aria-live="polite"></div></section>
+<section id="daily" class="view" hidden><div class="page-intro"><span class="eyebrow">日常照顧</span><h1>把每一天過得更舒服</h1><p>保留長輩做得到的事，提供剛剛好的協助。點選主題，查看準備、常見困難與警訊。</p></div><div class="chips" id="dailyTabs" role="group" aria-label="生活照顧主題"></div><div id="dailyContent" aria-live="polite"></div></section>
+<section id="resources" class="view" hidden><div class="page-intro"><span class="eyebrow">台灣照顧資源</span><h1>把外部支援帶進家裡</h1><p>先盤點需要，再找合適服務。實際資格、補助、部分負擔與供給量由主管機關與評估結果決定。</p></div><div class="resource-call"><div><span class="eyebrow">長照申請入口</span><h2>1966 長照服務專線</h2><p>不確定資格或不知道從哪裡開始？可先說明長輩的實際生活困難與照顧者需求。</p></div><a class="btn light" href="tel:1966">撥打 1966</a><a class="btn outline-light" href="https://1966.gov.tw/LTC/cp-6533-70777-207.html" target="_blank" rel="noopener">官方申請資訊</a></div>
+<h2 class="section-h">長照申請四步驟</h2><div class="process"><div><span>1</span><h3>提出申請</h3><p>打 1966、聯絡照管中心、醫院出院準備小組或線上申請。</p></div><div><span>2</span><h3>接受需求評估</h3><p>照專了解自理能力、家庭環境及照顧負荷，確認資格及需要等級。</p></div><div><span>3</span><h3>共同訂定計畫</h3><p>與個管員確認服務類型、頻率、費用與替代方案。</p></div><div><span>4</span><h3>開始照顧服務</h3><p>安排特約服務；需求改變時主動回報、申請調整。</p></div></div>
+<div class="notice"><b>誰可以申請？</b> 65 歲以上老人、55 歲以上原住民、失智症者、失能身心障礙者等，經照管中心評估符合長照需要等級 2 級以上等規定。2026 年起失智且失能給付對象擴及全年齡；是否符合由照專認定。<a href="https://1966.gov.tw/LTC/cp-6440-82812-207.html" target="_blank" rel="noopener">制度更新</a></div>
+<h2 class="section-h">依需求選擇資源</h2><div id="resourceCards" class="resource-grid"></div>
+<h2 class="section-h">申請前的家庭準備</h2><div class="panel"><p>以下是便於諮詢的資料，並非所有服務都要求同一套文件。</p><div id="resourceTasks" class="check-list"></div><a href="#plan" class="btn secondary">查看全部準備清單</a></div>
+</section>
+<section id="faq" class="view" hidden><div class="page-intro"><span class="eyebrow">問題解方</span><h1>遇到這些狀況，怎麼辦？</h1><p>理解行為背後的需求，再採取合適行動。若突然與平常很不同，不要直接歸因於失智。</p></div><div class="search-panel"><label for="search">搜尋生活情境或關鍵字</label><input id="search" type="search" placeholder="例如：走失、拒絕洗澡、晚上不睡、嗆咳"><div id="faqTabs" class="chips" role="group" aria-label="問題分類"></div></div><div id="faqCount" class="muted" role="status"></div><div id="faqList" class="faqs"></div></section>
+<section id="self" class="view" hidden><div class="page-intro"><span class="eyebrow">照顧者支持</span><h1>你的生活，也值得被保護</h1><p>焦慮、失落、疲憊與生氣都可能出現在漫長照顧中。照顧是共同責任，不必以犧牲自己證明愛。</p></div><div class="self-grid"><div class="panel"><h2>心理準備：從接受變化開始</h2><ul class="rich"><li><b>預期不確定性</b>：病程並非直線，今天做得到、明天需要幫忙，不代表你照顧失敗。</li><li><b>面對逐漸失去的感受</b>：可以想念原本的家人，也仍然珍惜此刻的陪伴。</li><li><b>停止責備彼此</b>：先理解能力下降、恐懼與環境刺激，少一些糾正，多一些安全感。</li><li><b>承認自己的界線</b>：睡眠、工作、伴侶與孩子也需要你，安排可信任的替手。</li></ul></div><div class="panel"><h2>做一次照顧負荷自我盤點</h2><p>最近兩週，你是否有下列感受？這不是臨床量表。</p><div id="strainList" class="check-list"></div><div class="result" id="strainResult" role="status">勾選後會顯示下一步建議。</div></div></div><div class="resource-call"><div><span class="eyebrow">照顧者支持</span><h2>0800-50-7272</h2><p>家庭照顧者關懷專線：諮詢照顧分工、照顧壓力與在地支持服務。</p></div><a class="btn light" href="tel:0800507272">撥打關懷專線</a><a class="btn outline-light" href="https://www.familycare.org.tw/service/892" target="_blank" rel="noopener">了解服務</a></div><h2 class="section-h">開一場家庭照顧會議</h2><div class="panel"><p>請每位家人提出可承擔的工作與時間，不只討論錢。</p><div class="three"><div><h3>照顧分工</h3><p>誰負責陪診、送餐、夜間照顧、聯繫長照及突發狀況？由誰替班？</p></div><div><h3>財務安排</h3><p>每月照顧支出、可用家庭資源、各人負擔與額外支出決策方式。</p></div><div><h3>重新評估</h3><p>約定每月簡短檢視，遇到跌倒、住院、夜間負荷升高即重新討論。</p></div></div><div id="selfTasks" class="check-list"></div></div></section>
+<section id="plan" class="view" hidden><div class="page-intro"><span class="eyebrow">我的照顧計畫</span><h1>把準備拆成小步驟</h1><p>選擇目前需求，把可執行的事項一項項完成。通用清單與個人化建議可在本機保存，不上傳；個人化建議可能反映照顧需求，請留意共用裝置隱私。</p></div><div class="panel plan-summary"><div><h2 id="planProgress">0 / 0 項完成</h2><p class="muted" id="planHint">從最重要的事項開始。</p><div class="progress"><i id="planBar"></i></div></div><div class="actions"><button class="btn secondary" id="print">列印清單</button><button class="btn secondary" id="reset">清除勾選</button></div></div><div id="personalPlan"></div><div class="chips" id="planTabs" role="group" aria-label="清單類別"></div><div id="planContent"></div></section>
+<section id="emergency" class="view" hidden><div class="page-intro"><span class="eyebrow danger">緊急應對</span><h1>先確保安全，再尋求協助</h1><p>網站不能替代緊急醫療判斷。下列狀況不應等待網路回覆。</p></div><div class="emergency-grid"><div class="panel red"><h2>立即撥打 119</h2><p>呼吸困難、無法呼吸或說話的嗆咳、昏迷或難以喚醒、疑似中風（突然臉歪、手無力、說話困難）、重大外傷或危及生命情況。</p><p>停止餵食，遵循救護人員指示；不要自行開車送醫而延誤救援。</p><a class="btn danger-btn" href="tel:119">119 救護專線</a></div><div class="panel red"><h2>走失立即報警 110</h2><p>不必等 24 小時。提供近期照片、衣著、最後出現地點及常去處。照顧者分工並保持電話暢通。</p><a class="btn danger-btn" href="tel:110">110 報案</a></div><div class="panel"><h2>突然混亂、嗜睡或行為劇變</h2><p>可能是譫妄、感染、藥物副作用、脫水或其他急症。儘速就醫；若難以喚醒、生命徵象異常或危及安全，撥 119。</p><a href="https://ihealth.vghtpe.gov.tw/media/867" target="_blank" rel="noopener">北榮：認識譫妄</a></div><div class="panel"><h2>家中出現立即傷害風險</h2><p>拉開距離，保留出口，避免強制壓制或爭辯，請其他人協助。如有立即危險撥 110；傷病急救撥 119。</p><p>非緊急照顧負荷可向 1966 或家庭照顧者專線尋求支援。</p><a href="#self">查看照顧者支持</a></div></div></section>
+<section id="sources" class="view" hidden><div class="page-intro"><span class="eyebrow">資料與使用說明</span><h1>資訊來源與內容界線</h1><p>本網站為家庭照顧者的資訊整理初版，內容更新參考日期：2026 年 12 月 17 日。第四版延續規則式需求盤點與本機照顧管理工作台，新增照顧週報、家庭交接與介面優化；紀錄工具不做臨床判讀，需求盤點非經臨床驗證的評估工具。非醫療診斷、個案照護處方、法律或補助資格判定。</p></div><div class="panel"><h2>主要參考資料</h2><div id="sourcesList" class="source-list"></div><p class="muted">照顧階段與家庭清單是本網站的資訊架構，並非官方分期、風險分數或醫療指引。個別醫療處置、吞嚥飲食質地、輔具、用藥和法律決策，請向適當專業人員確認。</p></div></section>
+</main>
+<nav class="mobile-nav" aria-label="手機快捷導覽"><a href="#guide" data-nav="guide"><span class="nav-icon" aria-hidden="true">⌂</span><span>首頁</span></a><a href="#home" data-nav="home"><span class="nav-icon" aria-hidden="true">▦</span><span>工作台</span></a><a href="#journal" data-nav="journal"><span class="nav-icon" aria-hidden="true">▤</span><span>日誌</span></a><a href="#health" data-nav="health"><span class="nav-icon" aria-hidden="true">＋</span><span>健康</span></a><button id="moreNavigation" type="button" aria-controls="nav" aria-expanded="false"><span class="nav-icon" aria-hidden="true">☰</span>更多</button></nav><div id="v4Toast" class="v4-toast" role="status" hidden></div>
+<div class="urgent"><div class="wrap urgent-inner"><span class="urgent-dot"></span><b>有緊急狀況？</b><span>突然意識改變、呼吸困難、疑似中風或嚴重嗆咳，立即求助。</span><a href="#emergency">緊急處理</a><a class="call-em" href="tel:119">119</a></div></div>
+<footer><div class="wrap foot"><div><a class="brand" href="#guide"><span class="mark">陪</span><span>陪你一起<small>家庭照顧管理平台</small></span></a><p>讓我們一起守護家人</p><p class="designer-credit">設計者：TOM CHEN</p></div><div><b>重要連結</b><a href="#resources">長照資源</a><a href="#emergency">緊急處理</a><a href="#sources">資料來源與使用說明</a></div><div><b>聯絡協助</b><a href="tel:1966">長照服務 1966</a><a href="tel:0800507272">家照專線 0800-50-7272</a><span>急救 119 ／ 走失報案 110</span></div></div><div class="wrap fine">本網站為資訊導航工具，不能取代醫師或專業評估。各項服務以官方公告及個案評估為準。</div></footer>
+<script>'use strict';
+const stages=[
+ {id:'observe',short:'發現異狀',label:'尚未確診／開始觀察',goal:'先釐清變化，不急著貼上失智標籤。',signs:['記憶或判斷力出現持續改變，開始影響生活。','曾熟悉的路線、帳務、用藥或煮飯變得困難。','尚可做很多事，可能對變化感到困惑、害怕或否認。'],prep:['記錄實例、發生期間、變化速度和對原本生活的影響。','安排神經內科、精神科或記憶門診，帶目前藥物及病史。','檢查容易忽略的居家風險，如瓦斯、用藥與財務詐騙。'],mind:'以「一起檢查看看最近的不舒服」邀請就醫，避免用質問或測驗傷害自尊。若短時間突然改變，應儘快就醫，不能當作正常老化。',help:'可洽失智共同照護中心了解就醫與後續服務；若已有生活協助需求也可先詢問 1966。',tasks:['開始記錄生活中具體變化與日期','整理用藥、既往病史及過去檢查','安排並陪同適當門診','初步檢查瓦斯、浴室與用藥安全']},
+ {id:'early',short:'初期陪伴',label:'確診後／大致能自理',goal:'維持自主性，建立支持網絡與未來計畫。',signs:['日常活動大致獨立，但複雜任務開始需要提醒。','可能忘記約定或重複發問，對陌生環境較不安。','家人開始在旁提醒、陪同就醫或管理複雜事項。'],prep:['依醫療團隊安排追蹤、藥物管理與適合的活動。','用日曆、標籤和簡單固定作息協助，保留長輩熟悉的興趣。','趁能清楚表達意願時，與本人討論居住偏好、財務、醫療及後續照顧選擇，必要時諮詢專業人員。'],mind:'確診不是能力瞬間消失。陪伴家人做仍能完成的事，別將每一次忘記變成考試。允許彼此悲傷，也建立家庭分工。',help:'失智共照中心、失智社區服務據點、長照評估及家庭照顧者支持。',tasks:['建立門診追蹤及用藥管理方式','與長輩討論生活與醫療偏好','建立固定作息及熟悉活動','尋找失智共照中心和社區據點']},
+ {id:'middle',short:'中期協助',label:'生活需較多協助',goal:'讓日常安全可預期，同時降低主要照顧者的負荷。',signs:['穿衣、沐浴、進食準備或如廁開始需要不同程度協助。','可能出現日夜混亂、重複行為、迷路或情緒變化。','照顧時間增加，家人可能因工作與睡眠受到影響。'],prep:['按能力拆分照顧動作，用單一步驟、短句、示範。','評估走失、跌倒、用藥和廚房安全，保留緊急出口。','建立可接替的照顧安排，評估居服、日照、喘息與交通接送。'],mind:'面對拒絕或指責，先把情緒與行為視為未被理解的需求；避免爭辯。如果自己快失控，先確保安全並找替手。',help:'申請或重新評估長照需求，與個管員討論日間照顧、輔具、專業服務及喘息。',tasks:['建立每日協助與安全巡檢流程','準備走失時可提供的近期照片及聯絡方式','確認至少一位緊急替手','向個管員討論日照或喘息服務']},
+ {id:'advanced',short:'高度照顧',label:'多數活動需要協助',goal:'降低感染、嗆咳、壓傷與照顧意外風險，維持尊嚴。',signs:['進食、移位、如廁、洗澡或穿衣可能大部分由他人協助。','行動能力或吞嚥能力下降，溝通逐漸困難。','可能需要長時間照顧，夜間支援或護理評估。'],prep:['由專業人員評估吞嚥、營養、皮膚、疼痛與移位安全。','依復健或護理團隊教學使用適合輔具及移位方法。','比較居家、社區及住宿式照顧，盤點安全、費用及夜間人力。'],mind:'協助愈多也要先告知對方，保留身體隱私、偏好及選擇。尋求專業和替手不是放棄照顧。',help:'長照照管中心、居家護理評估、復能與專業服務、住宿式機構及喘息。',tasks:['請專業團隊評估吞嚥、移位與皮膚照護','建立夜間照顧輪班與緊急支援','比較居家與住宿式照顧方案','整理醫療及照護交接資料']},
+ {id:'comfort',short:'舒適照護',label:'重度衰弱／末期照護討論',goal:'以人的尊嚴、舒適與意願為優先，與醫療團隊共同決策。',signs:['可能有明顯衰弱、反覆感染、進食困難或頻繁住院。','症狀與照顧需求因病因及共病而異，不以單一情況判定末期。','家人需要面對醫療選擇、預期悲傷與照顧壓力。'],prep:['與醫療團隊討論目標：疼痛、呼吸、營養、感染及住院選擇。','詢問緩和醫療或安寧照護是否適合，了解既有意願及合法決策方式。','安排家人陪伴、備援人力及情緒支持，準備與醫療團隊的聯絡方式。'],mind:'照顧不只在於延長時間，也在於減少痛苦與陪伴。尊重長輩意願，不由網站替家庭決定任何醫療處置。',help:'主治醫師、安寧緩和醫療團隊、社工、居家護理或長照個管員。',tasks:['詢問醫療團隊照顧目標與緩和醫療評估','確認既有醫療意願與合法決策程序','建立緊急聯繫、症狀處理及陪伴安排','安排家人情緒支持與喘息']}
+];
+const daily=[
+ {id:'food',name:'食｜飲食與吞嚥',icon:'食',color:'orange',intro:'吃得安全、吃得自在；有困難時讓專業協助評估。',prepare:['規律用餐，減少電視及複雜餐具，優先讓長輩自行吃。','觀察食量、體重、嗆咳、口腔疼痛與飲水情況，適時提供水分（若醫師另有限制，依醫囑）。','保持清醒與穩定坐姿，依吞嚥評估調整食物質地；不要擅自增稠或強行餵食。'],when:['忘記吃飯：固定時間、用簡單視覺提示，避免責備。','不願進食：確認牙痛、口乾、便秘、用藥或疲累；少量、慢慢來並詢問偏好。','出現嗆咳、食物留在口中：先停止進食，請醫療團隊評估吞嚥。'],alert:'若無法呼吸或說話、發紺等嚴重嗆咳，撥 119；反覆嗆咳、發燒、體重減輕，儘快就醫。',links:[['北榮・吞嚥困難照護','https://ihealth.vghtpe.gov.tw/media/3178'],['中榮・失智症營養照護','https://ihealth.vghtc.gov.tw/media/3411']]},
+ {id:'clothes',name:'衣｜穿著與清潔',icon:'衣',color:'teal',intro:'維持身體舒適和自主選擇，從簡化步驟做起。',prepare:['衣物依穿著順序擺好，準備鬆緊帶、容易穿脫且適溫的衣物。','提供兩種選擇，避免一次給太多指令；協助時先告知。','沐浴前準備防滑環境、合適水溫與換洗衣物，注意隱私。'],when:['穿反衣服：若安全舒適，不必急著糾正；需要時示範。','抗拒洗澡：詢問是否冷、痛、害怕或害羞；先停一下，改時間或分段清潔。','皮膚乾癢：保持清潔乾爽，若傷口、紅腫或皮疹持續請專業評估。'],alert:'跌倒、燙傷或持續出血應依嚴重程度就醫；危及生命撥 119。',links:[['中榮・失能長者照護','https://ihealth.vghtc.gov.tw/media/1212']]},
+ {id:'home',name:'住｜居家安全',icon:'住',color:'blue',intro:'環境要支持能力，而不是限制整個生活。',prepare:['清出走道、改善照明，移除容易絆倒的雜物與鬆動地墊。','浴室設置防滑與合適扶手，依專業評估選輔具；常用物放易取處。','瓦斯、藥品、清潔劑妥善管理，準備可辨識的門牌及緊急聯絡。'],when:['夜間找不到廁所：使用不刺眼的夜燈、明確標示及清楚動線。','反覆忘關瓦斯：改由家人陪同操作或選安全替代用品。','走失風險：識別聯絡資訊、門鈴提醒與陪伴外出；勿把人反鎖或阻斷緊急逃生。'],alert:'跌倒後出現頭部受傷、劇痛、無法承重或意識異常應儘速就醫，嚴重時撥 119。',links:[['中榮・失能長者照護','https://ihealth.vghtc.gov.tw/media/1212'],['1966・長照服務申請','https://1966.gov.tw/LTC/cp-6533-70777-207.html']]},
+ {id:'mobility',name:'行｜外出與移動',icon:'行',color:'teal',intro:'持續安全活動、保留社交參與，同時預防跌倒與迷路。',prepare:['安排熟悉路線與適合個人能力的活動，外出前確認體力與天氣。','依職能治療或物理治療專業評估手杖、助行器、輪椅及移位。','準備近期照片、緊急聯絡資訊；討論同意下的防走失措施。'],when:['想獨自出門：先了解目的，陪同前往或提供熟悉替代活動。','不再能安全駕駛：與醫療團隊、本人及家人討論替代交通，避免危險駕駛。','走路變慢或近期跌倒：請專業評估步態、藥物和輔具。'],alert:'發生走失立即報警，不需等待 24 小時。',links:[['台北市長照資訊網・走失處理','https://ltc.health.gov.tw/tplcPublic/front/bulletinDetail/f89103d4-4f45-43bb-9650-a9b1510161d8']]},
+ {id:'toilet',name:'衛｜如廁與皮膚',icon:'衛',color:'blue',intro:'守住舒適、清潔與尊嚴。',prepare:['依生活習慣提醒如廁，保留隱私與足夠時間。','準備容易穿脫衣物、明顯的廁所指示與安全動線。','記錄排尿、排便與皮膚狀況；若需要尿布或便盆椅，依需求與專業建議選擇。'],when:['失禁：不責備、不羞辱，先協助清潔更換，確認原因。','便秘或排尿改變：注意飲水、活動、藥物及既有疾病，向醫師諮詢。','長時間臥床：遵循護理團隊提供的減壓及皮膚照顧計畫。'],alert:'新發尿痛、發燒、血尿、嚴重腹痛、皮膚破損或排尿困難等應儘速就醫。',links:[['中榮・失能長者照護','https://ihealth.vghtc.gov.tw/media/1212']]},
+ {id:'sleep',name:'眠｜作息與活動',icon:'眠',color:'rose',intro:'透過白天熟悉的活動、合適環境與節奏，減少不安。',prepare:['保持固定起床、用餐、活動與入睡節奏，白天適度光照及活動。','選擇本人喜愛且做得到的活動，保留社交與休息。','睡前降低噪音、保持室內安全，照顧者安排夜間備援。'],when:['傍晚焦躁：看看是否疲累、飢餓、疼痛、光線不足或環境太吵。','半夜起床：陪同確保安全，觀察是否如廁、疼痛、不適或作息改變。','日夜顛倒：記錄情況，與醫療團隊討論，不自行增加安眠藥。'],alert:'若突然嗜睡、注意力下降、意識變化或與平常明顯不同，儘速就醫。',links:[['北榮・譫妄症照護','https://ihealth.vghtpe.gov.tw/media/867']]},
+ {id:'meds',name:'醫｜就醫與用藥',icon:'醫',color:'orange',intro:'照顧者是醫療團隊的重要觀察夥伴，但不要自行調藥。',prepare:['保留完整用藥清單與醫師、藥師聯絡資訊。','就醫前記錄最近變化、睡眠、胃口、跌倒或行為事件，帶回診資料。','按醫囑服藥；若使用藥盒，先確認分裝方式合適，並安排檢查。'],when:['拒絕服藥：了解原因並詢問醫療團隊，勿自行壓碎或藏藥。','漏服或可能重複服用：聯繫醫師或藥師確認，不自行加倍。','新出現混亂或幻覺：確認是否有急性疾病、改藥或環境變動，儘速就醫。'],alert:'疑似大量誤服、呼吸困難、難以喚醒等危急情況撥 119。',links:[['衛福部・失智症照護與服務資源','https://1966.gov.tw/LTC/cp-6456-69825-207.html']]}
+];
+const sources=[
+ ['衛福部長照專區・申請長照服務','https://1966.gov.tw/LTC/cp-6533-70777-207.html'],['衛福部・長照給付辦法修正','https://1966.gov.tw/LTC/cp-6440-82812-207.html'],['衛福部・失智症照護與服務資源','https://1966.gov.tw/LTC/cp-6456-69825-207.html'],['衛福部・照顧服務','https://1966.gov.tw/LTC/cp-6451-69935-207.html'],['衛福部・喘息服務','https://1966.gov.tw/LTC/cp-6454-70075-207.html'],['衛福部・失智共同照護中心指引手冊','https://www.mohw.gov.tw/dl-77864-b1f0096b-9616-4bad-82b0-76a00c606c6f.html'],['中華民國家庭照顧者關懷總會・關懷專線','https://www.familycare.org.tw/service/892'],['國立臺灣大學醫學院附設醫院・失智老人的照護','https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no63/%E5%A4%B1%E6%99%BA%E8%80%81%E4%BA%BA%E7%9A%84%E7%85%A7%E8%AD%B7.pdf'],['臺北榮總・吞嚥困難照護','https://ihealth.vghtpe.gov.tw/media/3178'],['臺北榮總・譫妄症照護','https://ihealth.vghtpe.gov.tw/media/867'],['臺中榮總・失能長者照護','https://ihealth.vghtc.gov.tw/media/1212'],['臺中榮總・失智症營養照護','https://ihealth.vghtc.gov.tw/media/3411'],['臺北市長照資訊網・失智走失處理','https://ltc.health.gov.tw/tplcPublic/front/bulletinDetail/f89103d4-4f45-43bb-9650-a9b1510161d8'],['我的E政府・身心障礙證明申請','https://www.gov.tw/News_Content_26_677435'],['勞動部勞動力發展署・聘僱外籍家庭看護工','https://www.gov.tw/News_Content_26_402189'],['全國法規資料庫・病人自主權利法','https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0020189']
+];
+const resources=[
+ ['失智共照中心／社區據點','疑似或確診失智','提供就醫諮詢、需求連結、認知與社交活動，以及家屬支持。','先從所在縣市的失智照護資源或醫療院所詢問。',2],
+ ['居家照顧與專業服務','需要在家協助','照顧服務員可依計畫協助生活照顧；復能、護理或營養等專業服務按需求評估。','透過 1966 申請並與個管員討論項目。',3],
+ ['日間照顧／家庭托顧','白天需有人照顧','在社區接受日間活動、照顧或餐食，家屬有機會工作與休息。','詢問服務對象、接送、費用、空位及適應安排。',3],
+ ['喘息服務','主要照顧者需休息','由適合的服務單位提供暫時替代照顧，降低家屬負荷。','向 1966 或已開案的個管員詢問，提早預約。',4],
+ ['交通接送／輔具及環境改善','就醫移動與居家安全','符合資格時可討論交通、輔具租購及居家無障礙改善。','先經評估並確認核定、購買或租借流程，避免先購後不符補助。',0],
+ ['身心障礙證明','符合鑑定或福利需求','失智不會自動取得證明；可詢問鑑定程序及相關福利，依個別結果認定。','向戶籍所在地區公所／社政單位詢問文件、鑑定與需求評估。',13],
+ ['外籍家庭看護工','需持續人力支援','聘僱資格、申請途徑與家庭義務須依勞動部現行規定，並預留休假和空窗備援。','詳閱勞動部資訊，再洽 1966 或主管機關確認長照服務搭配。',14],
+ ['醫療與未來意願','提早討論決策','趁能自主表達時討論醫療偏好與財務、代理及照顧安排。','如希望預立醫療決定，詢問合格預立醫療照護諮商機構與法定程序；法律文件諮詢專業。',15],
+ ['家庭照顧者支持','家屬身心負荷','提供社工諮詢、支持團體及在地支持服務，協助分工與照顧規劃。','撥打家庭照顧者關懷專線 0800-50-7272。',6]
+];
+const faq=[
+ ['情緒行為','一直重複問同一件事','重複不一定是刻意，可能記不住答案或正在尋求安全感。','用簡短一致的答案，搭配日曆、便條或當下活動；避免反覆考記憶。','如果突然加劇或伴隨意識變化，儘速就醫。'],
+ ['情緒行為','懷疑家人偷東西、出現妄想','物品找不到、認知混亂或不安，可能造成錯誤推論。','先承認失落與焦慮，例如「找不到一定很擔心」，陪找、固定收納位置，不爭論對錯。','新發幻覺或突然變化需就醫評估。'],
+ ['日常生活','拒絕洗澡或更衣','可能怕冷、害怕水聲、怕被看見身體或有疼痛。','先停，詢問是否不舒服；改用熟悉時間、少量步驟和簡單選擇。先尊重拒絕，再嘗試。','若有皮膚感染、傷口、疼痛等請就醫。'],
+ ['情緒行為','情緒激動，甚至出現攻擊','可能是環境刺激、疼痛、感染、恐懼或溝通挫折。','保持距離、語氣低緩、移開危險物，避免爭辯或強制束縛，找替手。','若有立即傷害風險，撥 110；緊急醫療撥 119。'],
+ ['睡眠作息','晚上不睡、白天一直睡','睡眠節律、藥物、疼痛或其他身體問題都可能有關。','記錄睡眠及活動，維持日間光照與合適活動，夜間使用安全照明；不要自行給鎮靜藥物。','突然嗜睡、難喚醒或急性混亂，依嚴重程度儘快就醫或撥 119。'],
+ ['安全風險','長輩走失不見了','走失可能發生在熟悉或陌生環境。','立即撥 110 報警，提供近期照片、衣著、最後地點及常去處。不要等 24 小時。','事後與專業團隊討論識別資訊、陪同、熟悉路線及防走失計畫，不上鎖阻斷逃生。'],
+ ['安全風險','跌倒或突然走不穩','跌倒可能與環境、藥物、肌力、視力或急性疾病相關。','先確認清醒與傷勢，不勉強拉起；如無法確定是否受傷，請專業協助。','頭部外傷、意識變化、劇痛、疑似中風等緊急情況撥 119。'],
+ ['就醫飲食','突然變得很混亂、跟平常不同','可能是譫妄或其他急性醫療狀況，而非必然失智惡化。','記下發生時間，留意感染、用藥變化或身體不適，儘速就醫。','難以喚醒、呼吸困難或危及生命撥 119。'],
+ ['就醫飲食','吃飯總是咳嗽、含著食物不吞','可能存在吞嚥困難與吸入風險。','先停止進食，確認清醒，安排吞嚥評估；不要硬餵或自行嘗試改變液體質地。','若無法呼吸或說話，撥 119，依救護指示處理。'],
+ ['就醫飲食','突然食慾下降或體重減輕','可能是口腔問題、不適、憂鬱、便秘、用藥或疾病。','記錄飲食與體重、尊重偏好，安排醫師或營養師評估。','若無法飲水、明顯衰弱、急性意識改變等儘快就醫。'],
+ ['日常生活','失禁或忘記上廁所','可能忘記路線、無法及時表達，或存在泌尿與腸胃疾病。','使用固定提醒、好穿衣物、清楚指示，協助清潔並記錄變化。','若發燒、尿痛、血尿、嚴重腹痛等需就醫。'],
+ ['安全風險','忘記吃藥或重複吃藥','記憶與複雜用藥管理能力可能降低。','由照顧者與醫師、藥師確認簡化管理方式；若漏服或重複，先詢問專業。','疑似大量誤服、呼吸困難、意識異常撥 119。'],
+ ['家庭與資源','長輩不肯去看醫生','可能害怕被貼標籤，或不了解為何要檢查。','用關心身體與睡眠的方式邀請，選熟悉醫師；先由家屬向醫療院所或共照中心詢問。','若有急性病況，不可單純等待其同意而延誤緊急求助。'],
+ ['家庭與資源','兄弟姊妹意見不一致','分工不明、距離與時間資源差異容易造成衝突。','用事實紀錄照顧工時和費用，討論本人意願、分工、備援及複評時間，必要時請社工協助。','可撥 0800-50-7272 尋求家庭照顧者支持。'],
+ ['家庭與資源','不知道何時要考慮日照或機構','當需求超過家庭負荷，或安全難維持，就值得提前評估。','比較照顧強度、夜間需求、本人意願、人力、費用、交通與服務品質，先參觀並問清楚。','與個管員討論方案，而不是等危機出現才找床位。'],
+ ['家庭與資源','照顧到快撐不下去','長期缺眠、孤立和照顧衝突可能造成負荷。','先請可信任的家人或替手暫代，保留休息時間，安排家庭照顧者支持或喘息。','如果有立即傷害風險先確保安全並求助；持續情緒困擾請尋求心理／醫療專業。']
+];
+const groups=[
+ ...stages.map(s=>({id:s.id,title:s.label,tasks:s.tasks})),
+ {id:'application',title:'資源申請',tasks:['準備身份及聯絡資料，確認居住縣市','整理生活功能、診斷／用藥及實際照顧困難','撥打 1966 或聯繫照管中心，詢問評估','記錄個管員／服務單位聯絡方式及需要確認的費用','視需求確認身心障礙證明、輔具與其他福利程序']},
+ {id:'family',title:'家庭分工與心理支持',tasks:['約定家庭照顧會議與各人分工','建立替手與緊急聯絡方式','每週預留可休息的時間','記錄照顧支出及可用資源','如負荷過重，聯繫家照關懷專線或喘息服務']}
+];
+const strain=['我經常無法睡好或難以休息','我很少能安排自己的時間','我常感到無助、易怒或愧疚','照顧已明顯影響我的工作或家庭','我沒有可靠替手，擔心無法繼續'];
+const $=id=>document.getElementById(id); const escape=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const list=items=>'<ul class="rich">'+items.map(t=>'<li>'+escape(t)+'</li>').join('')+'</ul>';
+const link=([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener">'+escape(label)+'</a>';
+let done={};try{const stored=JSON.parse(localStorage.getItem('careCompassTasks-v1')||'{}');if(stored&&typeof stored==='object')done=stored}catch{}
+let stageId='observe',dailyId='food',faqCat='全部',planCat='all';
+function checkHtml(g){return g.tasks.map((t,i)=>{const id=g.id+'-'+i;return '<label class="check"><input data-task="'+id+'" type="checkbox" '+(done[id]?'checked':'')+'><span>'+escape(t)+'</span></label>'}).join('')}
+function renderChecks(){document.querySelectorAll('[data-task]').forEach(e=>e.checked=!!done[e.dataset.task]);const keys=groups.flatMap(g=>g.tasks.map((_,i)=>g.id+'-'+i));const count=keys.filter(k=>done[k]).length,total=keys.length,pct=Math.round(count/total*100);$('headCount').textContent=count+Number($('personalPlan')?.dataset.completed||0);$('homeBar').style.width=pct+'%';$('planBar').style.width=pct+'%';$('homeProgress').textContent='已完成 '+count+' / '+total+' 項（全部階段及通用準備）';$('planProgress').textContent='通用準備：'+count+' / '+total+' 項完成';$('planHint').textContent=pct+'% · 不必完成所有階段，只需依目前需求準備。'}
+function renderStage(){const s=stages.find(x=>x.id===stageId);$('stageTabs').innerHTML=stages.map((x,i)=>'<button class="stage-tab" data-stage="'+x.id+'" aria-pressed="'+(s.id===x.id)+'"><span>照顧情境 '+(i+1)+'</span><b>'+x.short+'</b><span>'+x.label+'</span></button>').join('');$('stageContent').innerHTML='<div class="stage-banner"><span class="eyebrow">'+escape(s.label)+'</span><h2>'+escape(s.goal)+'</h2><p>以目前需求為出發點，不急著進入下一階段。</p></div><div class="two"><div class="panel"><h2>可能正在發生</h2>'+list(s.signs)+'</div><div class="panel"><h2>此階段的照顧重點</h2>'+list(s.prep)+'</div><div class="panel"><h2>心理準備與家庭共識</h2><p>'+escape(s.mind)+'</p><h3>可以尋求的支援</h3><p>'+escape(s.help)+'</p><a class="btn secondary" href="#resources">查看資源申請</a></div><div class="panel"><h2>現在可以開始的事</h2><div class="check-list">'+checkHtml(groups.find(g=>g.id===s.id))+'</div><a class="btn primary" href="#plan">查看我的準備清單</a></div></div>';renderChecks()}
+function chips(items,active,attr){return items.map(x=>'<button class="chip" data-'+attr+'="'+escape(x.id)+'" aria-pressed="'+(x.id===active)+'">'+escape(x.name)+'</button>').join('')}
+function renderDaily(){const d=daily.find(x=>x.id===dailyId);$('dailyTabs').innerHTML=chips(daily,dailyId,'daily');$('dailyContent').innerHTML='<div class="stage-banner"><div class="topic-head"><span class="entry-icon '+d.color+'">'+d.icon+'</span><div><h2>'+escape(d.name)+'</h2><p>'+escape(d.intro)+'</p></div></div></div><div class="two"><div class="panel"><h2>平常先準備</h2>'+list(d.prepare)+'</div><div class="panel"><h2>遇到問題怎麼辦</h2>'+list(d.when)+'</div></div><div class="notice"><b>需要特別注意：</b> '+escape(d.alert)+' <a href="#emergency">緊急處理</a></div><div class="panel"><h3>專業參考</h3><div class="source-list">'+d.links.map(link).join('')+'</div></div>'}
+function renderResources(){$('resourceCards').innerHTML=resources.map(r=>'<article class="resource-card"><span class="label">'+escape(r[1])+'</span><h3>'+escape(r[0])+'</h3><p>'+escape(r[2])+'</p><p><b>怎麼開始：</b>'+escape(r[3])+'</p><a href="'+sources[r[4]][1]+'" target="_blank" rel="noopener">官方或專業服務資訊</a></article>').join('');$('resourceTasks').innerHTML=checkHtml(groups.find(g=>g.id==='application'))}
+const normalize=s=>s.toLowerCase().replace(/\s+/g,'');
+function renderFaq(){const categories=['全部','日常生活','情緒行為','睡眠作息','安全風險','就醫飲食','家庭與資源'];$('faqTabs').innerHTML=chips(categories.map(c=>({id:c,name:c})),faqCat,'faq');const term=normalize($('search').value);const found=faq.filter(x=>(faqCat==='全部'||faqCat===x[0])&&(!term||normalize(x.join('')).includes(term)));$('faqCount').textContent='找到 '+found.length+' 個情境';$('faqList').innerHTML=found.length?found.map(x=>'<details class="faq"><summary><span><span class="faq-tag">'+escape(x[0])+'</span>'+escape(x[1])+'</span></summary><div class="faq-body"><p><b>可能原因：</b>'+escape(x[2])+'</p><p><b>可以先做：</b>'+escape(x[3])+'</p><p class="alert-text"><b>需要注意：</b>'+escape(x[4])+'</p></div></details>').join(''):'<div class="empty">沒有符合的問題。可換一個關鍵字或切換至「全部」。</div>'}
+function renderSelf(){$('strainList').innerHTML=strain.map((x,i)=>'<label class="check"><input type="checkbox" data-strain="'+i+'"><span>'+escape(x)+'</span></label>').join('');$('selfTasks').innerHTML=checkHtml(groups.find(g=>g.id==='family'))}
+function renderStrain(){const count=document.querySelectorAll('[data-strain]:checked').length;$('strainResult').textContent=count===0?'目前沒有勾選。即使暫無明顯壓力，也值得定期安排休息。':count<=2?'你已注意到一些負荷訊號。可以先找一位替手、安排休息並向家人說明具體需求。':'你勾選了多項負荷訊號。建議優先安排替手與休息，聯絡家照關懷專線或健康專業人員；這不是臨床風險判定。'}
+function renderPlan(){const opts=[{id:'all',name:'全部'},...groups.map(g=>({id:g.id,name:stages.find(s=>s.id===g.id)?.short||g.title}))];$('planTabs').innerHTML=chips(opts,planCat,'plan');$('planContent').innerHTML=groups.filter(g=>planCat==='all'||g.id===planCat).map(g=>'<div class="panel plan-section"><h2>'+escape(g.title)+'</h2><div class="check-list">'+checkHtml(g)+'</div></div>').join('');renderChecks()}
+const valid=['home','journal','health','tasks','appointments','expenses','report','handoff','settings','guide','assessment','stage','daily','resources','faq','self','plan','emergency','sources'];
+function route(){const id=navActive();document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('nav').classList.remove('open');document.querySelector('.menu').setAttribute('aria-expanded','false');document.title=(id==='guide'?'陪你一起-家庭照顧管理平台':document.querySelector('#'+id+' h1').textContent+'｜陪你一起-家庭照顧管理平台');window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));renderChecks()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.stage){stageId=b.dataset.stage;renderStage();document.querySelector('[data-stage="'+stageId+'"]').focus()}else if(b.dataset.daily){dailyId=b.dataset.daily;renderDaily();document.querySelector('[data-daily="'+dailyId+'"]').focus()}else if(b.dataset.faq){faqCat=b.dataset.faq;renderFaq();[...document.querySelectorAll('[data-faq]')].find(x=>x.dataset.faq===faqCat)?.focus()}else if(b.dataset.plan){planCat=b.dataset.plan;renderPlan();document.querySelector('[data-plan="'+planCat+'"]').focus()}else if(b.classList.contains('menu')){const open=$('nav').classList.toggle('open');b.setAttribute('aria-expanded',String(open));$('moreNavigation')?.setAttribute('aria-expanded',String(open))}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-task]')){done[e.target.dataset.task]=e.target.checked;try{localStorage.setItem('careCompassTasks-v1',JSON.stringify(done))}catch{}renderChecks()}else if(e.target.matches('[data-strain]'))renderStrain()});
+$('search').addEventListener('input',renderFaq);$('print').addEventListener('click',()=>window.print());$('reset').addEventListener('click',()=>{if(confirm('確定清除這個瀏覽器內的所有照顧清單勾選狀態？')){done={};try{localStorage.removeItem('careCompassTasks-v1')}catch{}renderChecks()}});
+$('sourcesList').innerHTML=sources.map(link).join('');renderStage();renderDaily();renderResources();renderFaq();renderSelf();renderPlan();window.addEventListener('hashchange',route);route();
+/* 陪你一起-家庭照顧管理平台 2.0：規則式照顧需求盤點，非臨床量表。 */
+const surveySteps=[
+ {title:'先確認安全',intro:'先確認是否有必須立即處理的狀況。若有急症，不應因填寫問卷而延誤求助。',questions:[
+ {id:'urgent',label:'現在是否正在發生下列任何情況？',hint:'若同時發生多項，優先處理危及生命的情況。',opts:[['none','目前沒有以下所列的緊急狀況'],['critical','難以喚醒、呼吸困難、疑似中風、嚴重嗆咳無法呼吸或重大傷害'],['missing','長輩目前走失、無法聯繫，可能有安全風險'],['acute','突然混亂、明顯嗜睡、行為或能力急遽改變'],['danger','有人面臨立即人身傷害風險'],['unsure','不確定是否需要緊急求助']]}]},
+ {title:'生活自主性與健康',intro:'不必知道疾病名稱，依目前長輩的日常能力填答。',questions:[
+ {id:'context',label:'目前對長輩的認知或健康狀況了解多少？',opts:[['ageing','目前以高齡、慢性病或身體功能下降為主'],['suspect','開始發現記憶、方向感或判斷力異常，尚未確診'],['diagnosed','已由醫師診斷失智症'],['unknown','尚不確定／其他情況']]},
+ {id:'adl',label:'穿衣、洗澡、如廁等生活活動，需要多少協助？',opts:[['independent','大多能自行完成'],['prompt','偶爾需要提醒、準備或陪同'],['assist','多項活動需要他人協助'],['full','大部分活動需要他人協助，或需長時間照顧'],['unknown','不確定']]},
+ {id:'mobility',label:'最近走動、移位或跌倒的情況？',opts:[['stable','活動大致穩定，未注意到新的困難'],['support','走路較不穩、需輔具或有人陪同'],['fall','最近曾跌倒、常差點跌倒或移位有困難（無正在發生的急症）'],['bed','大部分時間坐著或臥床，需要他人協助移位'],['unknown','不確定']]},
+ {id:'food',label:'吃飯與飲水是否出現困難？',opts:[['stable','大致能自行進食、飲水'],['remind','常忘記吃飯、需要提醒或餐食協助'],['swallow','最近常嗆咳、含著食物不吞、食量明顯下降或體重減輕'],['full','進食多需他人協助，已有專業照護安排或仍待評估'],['unknown','不確定']]}]},
+ {title:'日常安全與照顧挑戰',intro:'以下問題協助辨識可以提前準備的生活安排，不是在評估疾病嚴重度。',questions:[
+ {id:'meds',label:'用藥與回診管理目前如何？',opts:[['stable','能穩定管理，沒有已知問題'],['remind','需要家人提醒、協助整理或陪診'],['error','發現曾漏服、重複服用或不清楚如何管理'],['unknown','不確定']]},
+ {id:'wandering',label:'外出與方向辨識是否需要特別留意？',opts:[['stable','目前沒有明顯迷路問題'],['concern','在陌生環境易迷路，或常想獨自外出'],['history','曾走失、找不到回家路或有反覆外出風險（目前人是安全的）'],['unknown','不確定']]},
+ {id:'behavior',label:'情緒、睡眠或拒絕照顧，對家庭造成的影響？',opts:[['stable','偶有變化，但目前家庭能應對'],['repeat','反覆詢問、拒絕洗澡／換衣或日夜作息不穩'],['hard','頻繁焦躁、夜間照顧困難或很難維持日常安排（目前無急迫傷害）'],['unknown','不確定']]},
+ {id:'environment',label:'住家環境與照顧動線目前如何？',opts:[['stable','已檢查走道、浴室、照明、火源與用藥安全'],['partial','知道有些地方需要改善，但尚未安排'],['risk','有明顯跌倒、浴室滑倒、忘關瓦斯或其他風險'],['unknown','尚未檢查／不確定']]}]},
+ {title:'照顧者與家庭支援',intro:'照顧者的休息、工作與家庭生活，都需要列入照顧計畫。',questions:[
+ {id:'support',label:'目前有誰可以分擔照顧？',opts:[['team','已有可靠輪班、替手或服務'],['limited','有人可以偶爾幫忙，但沒有固定安排'],['alone','主要只有我，或者幾乎沒有可靠替手'],['unknown','尚未討論／不確定']]},
+ {id:'load',label:'最近自己的照顧負荷如何？',opts:[['managed','雖然需要付出，但目前還能維持休息與日常'],['strained','睡眠、工作或家庭生活已明顯受影響'],['overwhelmed','非常疲憊，覺得難以繼續維持安全照顧'],['unknown','不知道如何評估']]},
+ {id:'services',label:'目前長照或失智照顧資源的使用狀態？',opts:[['none','尚未申請，也不知道從哪裡開始'],['pending','已諮詢或正在等評估／安排服務'],['active','已有服務或個管員，想了解是否需要調整'],['unknown','不確定／尚未討論']]},
+ {id:'goal',label:'如果只能先解決一件事，你希望是？',opts:[['medical','釐清健康狀況、就醫與用藥'],['daily','讓日常生活安全、順利一些'],['services','找到服務、補助資訊與照顧人力'],['self','讓自己有時間休息與維持生活'],['future','與家人討論未來照顧、居住與財務安排'],['unknown','還不確定，想先整體盤點']]}
+ ]}
+];
+const emergencyMessages={
+ critical:{title:'請立即尋求緊急醫療協助',body:'停止填寫，立即打 119，並依救護人員指示。不要為了完成問卷而等待。',links:[['撥打 119','tel:119']]},
+ missing:{title:'長輩目前走失，立即報警',body:'撥打 110，提供近期照片、衣著、最後所在地與常去地點。不要等 24 小時。',links:[['撥打 110','tel:110']]},
+ acute:{title:'急性變化需要儘速由醫療人員評估',body:'突然混亂、異常嗜睡或明顯改變可能有急性原因，不應直接歸因於失智。請儘速就醫。如果難以喚醒、呼吸困難或有危及生命的情況，立即打 119。',links:[['緊急救護 119','tel:119']]},
+ danger:{title:'先保護自己與長輩的安全',body:'不要強行壓制或爭辯；移至安全位置，請其他人協助。如有人面臨立即傷害風險，打 110；若有緊急傷病，打 119。',links:[['撥打 110','tel:110'],['急救 119','tel:119']]},
+ unsure:{title:'不確定時，先向專業人員求助',body:'若可能有生命危險，請打 119；若存在立即傷害風險打 110。突然改變也應儘速就醫。不要依此問卷判定安全。',links:[['急救 119','tel:119'],['報案 110','tel:110']]}
+};
+const serviceInfo={
+ medical:{name:'就醫與專業評估',body:'家醫科、神經內科、精神科或主治醫師依需求評估；帶近期變化、藥物及生活功能紀錄。',url:'https://1966.gov.tw/LTC/cp-6456-69825-207.html',label:'失智照護與服務資源'},
+ longcare:{name:'長照服務申請／調整',body:'撥 1966 或聯繫個管員，由照專評估長照需要等級、資格與服務；不以本問卷判定。',url:'https://1966.gov.tw/LTC/cp-6533-70777-207.html',label:'長照申請官方資訊',phone:'1966'},
+ respite:{name:'喘息、日照與照顧人力',body:'依需求及核定照顧計畫，向照管中心或個管員詢問居家服務、日照、家庭托顧與喘息。',url:'https://1966.gov.tw/LTC/cp-6454-70075-207.html',label:'喘息服務'},
+ home:{name:'專業服務、輔具與居家改善',body:'透過專業評估找到安全移位、復能、輔具或居家改善方式，購租前先確認申請程序。',url:'https://1966.gov.tw/LTC/cp-6533-70777-207.html',label:'長照服務項目'},
+ swallow:{name:'吞嚥及營養評估',body:'由醫療團隊評估嗆咳、營養與口腔狀況，必要時轉介語言治療、營養或其他專業。',url:'https://ihealth.vghtpe.gov.tw/media/3178',label:'北榮吞嚥衛教'},
+ family:{name:'家庭照顧者支持',body:'討論家庭分工、休息、心理壓力及在地支持服務，可撥打家庭照顧者關懷專線。',url:'https://www.familycare.org.tw/service/892',label:'家庭照顧者關懷專線',phone:'0800-50-7272'},
+ dementia:{name:'失智共同照護中心／社區據點',body:'依疑似或確診狀況，詢問醫療端、縣市衛生或長照單位是否適合使用諮詢與社區支持。',url:'https://1966.gov.tw/LTC/cp-6456-69825-207.html',label:'失智照護服務資源'},
+ safety:{name:'走失預防與緊急通報',body:'備存近期照片、緊急聯絡方式，尊重本人意願討論陪同與安全安排；目前走失立即報警。',url:'https://ltc.health.gov.tw/tplcPublic/front/bulletinDetail/f89103d4-4f45-43bb-9650-a9b1510161d8',label:'走失處理資訊'}
+};
+let surveyAnswers={}, stepIndex=0, lastResult=null;
+const totalQuestions=surveySteps.reduce((n,s)=>n+s.questions.length,0);
+const surveyQuestionIds=surveySteps.flatMap(s=>s.questions.map(q=>q.id));
+const hasAnswer=q=>Object.prototype.hasOwnProperty.call(surveyAnswers,q.id);
+const fmtQuestion=(q)=>'<fieldset class="question" data-question="'+q.id+'"><legend>'+escape(q.label)+'</legend>'+(q.hint?'<p class="qhint">'+escape(q.hint)+'</p>':'')+'<div class="options">'+q.opts.map(([val,label])=>'<label class="option"><input type="radio" name="survey-'+q.id+'" value="'+val+'" data-survey="'+q.id+'" '+(surveyAnswers[q.id]===val?'checked':'')+'><span>'+escape(label)+'</span></label>').join('')+'</div></fieldset>';
+function showSurvey(mode){$('assessmentStart').hidden=mode!=='start';$('assessmentWizard').hidden=mode!=='wizard';$('assessmentResult').hidden=mode!=='result';}
+function renderSafetyGate(){const val=surveyAnswers.urgent,msg=emergencyMessages[val];const gate=$('safetyGate');gate.hidden=!(stepIndex===0&&msg);$('assessmentNext').disabled=!!(stepIndex===0&&msg);if(!gate.hidden){gate.innerHTML='<div class="gate"><h3>'+escape(msg.title)+'</h3><p>'+escape(msg.body)+'</p><div class="actions">'+msg.links.map(([label,url])=>'<a class="btn danger-btn" href="'+url+'">'+escape(label)+'</a>').join('')+'<a class="btn secondary" href="#emergency">緊急處理指引</a></div><p class="task-hint">本工具不判斷急症是否解除。請在專業處理、確認目前沒有這些急迫狀況後，才重新盤點。</p></div>';}else gate.innerHTML='';}
+function updateWizardProgress(){const answered=surveyQuestionIds.filter(id=>Object.prototype.hasOwnProperty.call(surveyAnswers,id)).length;$('wizardStatus').textContent='已回答 '+answered+' / '+totalQuestions+' 題';$('wizardBar').style.width=Math.round(answered/totalQuestions*100)+'%';}
+function renderWizard(){showSurvey('wizard');const step=surveySteps[stepIndex];$('stepLabel').textContent='第 '+(stepIndex+1)+' 步，共 '+surveySteps.length+' 步';$('stepQuestions').innerHTML='<div class="wizard-header"><h2 tabindex="-1" id="wizardTitle">'+escape(step.title)+'</h2><p>'+escape(step.intro)+'</p></div>'+step.questions.map(fmtQuestion).join('');$('wizardSteps').innerHTML=surveySteps.map((s,i)=>'<div class="wizard-step '+(i===stepIndex?'current':i<stepIndex?'done':'')+'"><span>'+(i<stepIndex?'✓':i+1)+'</span><span>'+escape(s.title)+'</span></div>').join('');$('assessmentBack').textContent=stepIndex===0?'返回介紹':'上一步';$('assessmentNext').textContent=stepIndex===3?'產生我的行動計畫':'繼續';$('wizardError').textContent='';updateWizardProgress();renderSafetyGate();}
+function wizardTop(){window.scrollTo({top:0,behavior:'smooth'});$('wizardTitle')?.focus({preventScroll:true});}
+function resetSurvey(){surveyAnswers={};stepIndex=0;lastResult=null;$('assessmentResult').innerHTML='';showSurvey('start');}
+function makeCarePlan(a){
+ const actions=[], needs=new Set(), resourceSet=new Set();
+ let serial=0;
+ const add=(id,when,title,reason,doIt,resource,domain)=>{if(actions.some(x=>x.id===id))return;actions.push({id,when,title,reason,doIt,resource,domain,serial:serial++});if(resource)resourceSet.add(resource);};
+ // 優先行動以情境觸發，不使用總分、疾病分期或資格預測。
+ if(a.urgent!=='none')return null;
+ if(a.load==='overwhelmed'){needs.add('照顧安全與替手');add('urgent-backup',0,'先安排今天的替手與安全支援','你表示難以維持安全照顧。','請可信任家人或服務單位協助暫時接手，避免獨自處理超出能力的照顧；若有人立即有危險，撥 110，緊急傷病撥 119。也可聯繫家照專線協助安排支持。','family','self');}
+ if(a.food==='swallow'){needs.add('進食與吞嚥');add('swallow',0,'儘速聯繫醫療團隊評估進食困難','你注意到反覆嗆咳、含食或食量／體重變化。','嗆咳或食物大量殘留時先停止進食，不強行餵食。向醫師或吞嚥專業人員詢問合適質地及姿勢；若無法呼吸或說話，立即撥 119。','swallow','medical');}
+ if(a.meds==='error'){needs.add('用藥安全');add('mederror',0,'核對用藥並向醫師或藥師確認','家中曾發生漏服、重複服用或管理困難。','如剛發生錯誤，立即詢問醫師或藥師，不自行加倍或調整；疑似大量誤服、呼吸困難或意識異常時請求急救。整理所有藥袋與服藥紀錄。','medical','medical');}
+ if(a.mobility==='fall'){needs.add('跌倒與移位');add('fallcare',0,'向醫療團隊詢問近期跌倒與移動變化','你注意到跌倒、險些跌倒或移位困難。','若有未處理傷勢或突然能力變化，儘速就醫；嚴重外傷、意識變化等請撥 119。安排適當的步態、輔具與移位評估。','home','medical');}
+ if(a.wandering==='history'){needs.add('走失預防');add('wandering',0,'今天建立走失備援計畫','已有走失或反覆外出風險。','確認陪伴人力、近期照片、緊急聯絡資訊與熟悉路線；與本人討論可接受的識別方式，不將人反鎖。若現在走失，立即撥 110。','safety','daily');}
+ if(a.environment==='risk'){needs.add('居家安全');add('immediate-home',0,'先降低家中明顯的安全風險','你描述家中已有跌倒、瓦斯或其他風險。','在不限制長輩正常生活與逃生動線的前提下，移除絆倒物、確保照明、防滑及火源安全，必要時安排陪同並請專業評估。','home','daily');}
+ if(a.context==='suspect'||a.context==='unknown'){needs.add('健康狀況確認');add('assessment-visit',1,'整理生活變化，安排門診或健康諮詢','目前尚未釐清認知或健康變化。','記下具體事件、時間、生活影響與用藥，與適當醫療院所討論；若突然與平常不同，應儘速就醫。','medical','medical');resourceSet.add('dementia');}
+ if(a.context==='diagnosed'){needs.add('失智生活支持');add('followup',1,'確認失智照護追蹤與社區支持','已由醫師診斷失智症。','與門診團隊確認追蹤、用藥、行為困擾及活動安排，詢問失智共照中心或社區據點。','dementia','medical');}
+ if(a.adl==='assist'||a.adl==='full'||a.mobility==='bed'||a.food==='full'){needs.add('多項生活照顧');add('care-review',1,'盤點照顧時段與專業服務需求','多項生活活動、進食或移位可能需要他人協助。','列出一天從起床、用餐、如廁到夜間的協助內容，和照管專員、個管員或醫療團隊討論服務、人力、移位與皮膚照護。','longcare','services');resourceSet.add('home');}
+ else if(a.adl==='prompt'){needs.add('生活提醒');add('routine',1,'建立固定生活節奏及簡單提示','長輩多能自理，但開始需要提示。','尊重長輩原有習慣，將步驟拆小，設置可辨識的日曆與物品標示，保留能自行完成的事情。','dementia','daily');}
+ if(a.mobility==='support'||a.mobility==='bed'){needs.add('移動與輔具');add('mobility',1,'請專業人員檢視活動及移位方式','行動需要陪同、輔助或照顧。','依專業評估選擇助行器、輪椅或移位協助；請團隊示範，不勉強獨自搬移。','home','daily');}
+ if(a.food==='remind'||a.food==='full'){needs.add('飲食協助');add('meal',1,'建立適合本人的餐食照顧安排','吃飯可能需要提醒或協助。','記錄進食、飲水和不適，讓本人保留可行的自主進食；若出現嗆咳或進食明顯改變，請醫療團隊評估。','swallow','daily');}
+ if(a.meds==='remind'||a.meds==='unknown'){needs.add('用藥整理');add('meds',1,'建立家人與醫療團隊共同核對的用藥清單','需要提醒或尚不清楚目前管理方式。','請醫師或藥師確認分裝、服藥及漏服處理方式；建立回診與用藥提醒，不自行更改藥物。','medical','medical');}
+ if(a.wandering==='concern'){needs.add('安全外出');add('outdoor',1,'安排熟悉路線與戶外陪伴','目前外出或辨識方向可能需要支持。','尊重本人意願，準備緊急聯絡資訊與近期照片，評估陪伴及可接受的安全措施。','safety','daily');}
+ if(a.behavior==='repeat'||a.behavior==='hard'){needs.add('情緒與睡眠');add('behavior',a.behavior==='hard'?0:1,'記錄情緒行為及夜間照顧困難','拒絕照顧、焦躁或作息變化已影響日常。','先找疼痛、疲憊、飢餓、噪音等可能因素，採簡短指令與安定陪伴，不爭辯；持續或頻繁困難與醫療團隊討論，勿自行增加鎮靜藥。突然改變需儘速就醫。','medical','daily');}
+ if(a.environment==='partial'||a.environment==='unknown'){needs.add('環境檢視');add('home-check',1,'完成一次居家安全巡檢','環境改善尚未完成或尚未檢查。','一起檢視浴室防滑、夜間照明、走道、爐具、藥品、緊急出口。需要輔具或工程時先向專業人員確認。','home','daily');}
+ if(a.support==='alone'||a.support==='limited'||a.support==='unknown'||a.load==='strained'||a.load==='overwhelmed'||a.goal==='self'){needs.add('家庭分工與喘息');add('support',a.support==='alone'||a.load==='strained'||a.load==='overwhelmed'?0:1,'安排可以落實的休息與替手','你提到人力不足、負荷影響生活，或希望先恢復休息。','列出誰可接手陪診、送餐、夜間陪伴與緊急支援；向 1966、個管員及家照專線詢問喘息與支持。','family','self');resourceSet.add('respite');}
+ if(a.services==='active'){add('case-update',1,'與現有個管員或服務單位檢視照顧計畫','已經使用服務，需求可能需要調整。','帶著目前困難、服務時段和家庭負荷，確認需要調整的項目、替代服務及費用。','longcare','services');}
+ else if(a.services==='pending'){add('case-followup',1,'追蹤長照評估進度與過渡期安排','正在等待評估或安排服務。','記下聯絡窗口與尚待確認事項，詢問等待期間的替手、安全及照顧資源。','longcare','services');}
+ else{add('apply',1,'向 1966 諮詢可申請的照顧資源','目前尚未申請或不確定可用資源。','整理基本身分、實際生活協助需求、家庭照顧困難，詢問評估流程及服務。資格、等級及補助由主管機關評估。','longcare','services');}
+ if(a.goal==='future'||a.adl==='full'||a.mobility==='bed'){needs.add('未來照顧安排');add('future',2,'安排家庭照顧會議與未來照顧討論','你希望討論長期安排，或照顧已需較多人力。','尊重長輩本人意願，討論居住、家庭分工、經濟支出、緊急替手與醫療偏好；法律、醫療文件由合適專業人員協助。',null,'future');}
+ if(['adl','mobility','food','behavior','wandering','load'].some(key=>a[key]==='unknown')){add('uncertain',1,'記錄不確定的生活情況，向專業人員確認','部分題目選擇不確定，資訊尚不足。','與長輩及家人核對最近日常情況；以具體事件記錄變化，而不是推測嚴重程度。若發現急性異常，優先就醫。','medical','medical');}
+ if(a.goal==='medical'&&!actions.some(x=>x.domain==='medical'))add('medical-goal',1,'整理健康及醫療照顧問題','你希望先處理就醫與用藥。','確認目前就醫窗口、藥袋及近期生活變化，安排適當的健康諮詢。','medical','medical');
+ if(a.goal==='daily'&&!actions.some(x=>x.domain==='daily'))add('daily-goal',1,'從生活中的小困難開始檢視','你希望提升生活安全及順利程度。','與本人一起查看用餐、浴室、外出與作息最需要協助之處，先做一項可執行改善。','home','daily');
+ add('review',2,'約定照顧計畫回顧時間','照顧需求和家庭資源可能持續變動。','每週簡短回顧已完成事項、尚待支援與長輩意願。若住院、跌倒、急性變化或照顧者快撐不住，提早尋求支援。',null,'future');
+ const goalDomain={medical:'medical',daily:'daily',services:'services',self:'self',future:'future'}[a.goal];
+ actions.sort((x,y)=>x.when-y.when||(x.when===0?x.serial-y.serial:(x.domain===goalDomain?-1:0)-(y.domain===goalDomain?-1:0)||x.serial-y.serial));
+ if(!needs.size)needs.add('維持生活能力與預先準備');
+ resourceSet.add('family');
+ return {actions,needs:[...needs],resources:[...resourceSet],goal:surveySteps[3].questions.find(q=>q.id==='goal').opts.find(x=>x[0]===a.goal)?.[1]||'整體盤點'};
+}
+const timing=[['今天優先聯繫／處理','soon'],['近期安排',''],['後續家庭討論','']];
+const personalKey='careCompassPersonal-v2';
+let personal={items:[]};try{const raw=JSON.parse(localStorage.getItem(personalKey)||'null');if(raw&&Array.isArray(raw.items))personal={items:raw.items.filter(x=>x&&typeof x.title==='string'&&typeof x.id==='string').map(x=>({id:x.id.slice(0,60),title:x.title.slice(0,200),done:!!x.done})).slice(0,40)};}catch{}
+function persistPersonal(){try{localStorage.setItem(personalKey,JSON.stringify(personal));return true}catch{return false}}
+function renderPersonal(){
+ const el=$('personalPlan');if(!el)return;el.dataset.completed=String(personal.items.filter(x=>x.done).length);renderChecks();
+ if(!personal.items.length){el.innerHTML='<div class="panel"><div class="personal-head"><div><h2>我的個人化行動清單</h2><p class="muted">完成照顧需求盤點，可將建議行動加入這裡。</p></div><a class="btn primary" href="#assessment">建立行動計畫</a></div></div>';return;}
+ const count=personal.items.filter(x=>x.done).length;
+ el.innerHTML='<div class="panel"><div class="personal-head"><div><h2>我的個人化行動清單</h2><p class="muted">已完成 '+count+' / '+personal.items.length+' 項 · 來自最近一次匯入的建議</p></div><div class="actions"><a href="#assessment" class="btn secondary">重新盤點</a><button class="btn secondary" id="clearPersonal">清除個人清單</button></div></div><div class="progress"><i style="width:'+Math.round(count/personal.items.length*100)+'%"></i></div><div class="check-list">'+personal.items.map((x,i)=>'<label class="check"><input type="checkbox" data-personal-index="'+i+'" '+(x.done?'checked':'')+'><span>'+escape(x.title)+'</span></label>').join('')+'</div><p class="task-hint">建議文字可能反映照顧需求；僅儲存在此瀏覽器，適時清除共用裝置上的資料。未勾選不表示醫療風險。</p></div>';
+}
+function renderResult(){
+ lastResult=makeCarePlan(surveyAnswers);if(!lastResult){stepIndex=0;renderWizard();return;}
+ const r=lastResult,first=r.actions.slice(0,3);
+ const cards=r.actions.map((x,i)=>'<article class="action-card '+timing[x.when][1]+'"><div class="action-top"><h3>'+escape(x.title)+'</h3><span class="timing '+timing[x.when][1]+'">'+timing[x.when][0]+'</span></div><p class="reason"><b>為什麼：</b>'+escape(x.reason)+'</p><p>'+escape(x.doIt)+'</p>'+(x.resource?'<a href="'+serviceInfo[x.resource].url+'" target="_blank" rel="noopener">'+escape(serviceInfo[x.resource].label)+'</a>':'')+'</article>').join('');
+ const rcards=r.resources.map(key=>{const x=serviceInfo[key];return '<div class="result-resource"><h3>'+escape(x.name)+'</h3><p>'+escape(x.body)+'</p><a href="'+x.url+'" target="_blank" rel="noopener">'+escape(x.label)+'</a>'+(x.phone?' · <a href="tel:'+x.phone.replace(/-/g,'')+'">'+escape(x.phone)+'</a>':'')+'</div>'}).join('');
+ $('assessmentResult').innerHTML='<div class="result-banner"><span class="eyebrow">已完成需求盤點</span><h2>你的照顧行動計畫</h2><p>以「'+escape(r.goal)+'」為優先偏好；涉及安全或醫療處理的建議仍會排在前面。這是家庭行動建議，不代表疾病程度或風險分級。</p><div class="needs-grid">'+r.needs.map(n=>'<span class="need-pill">'+escape(n)+'</span>').join('')+'</div><div class="actions"><button id="savePersonal" class="btn light">加入我的行動清單</button><button id="downloadCarePlan" class="btn outline-light">下載文字計畫</button><button id="printCarePlan" class="btn outline-light">列印／存成 PDF</button></div><p class="result-export-message" id="exportMessage" role="status"></p></div><div class="result-note"><b>重要：</b>沒有勾選急迫狀況並不代表沒有醫療風險。若出現新的急症、走失或突然混亂，立即尋求適當協助，不要等待清單中的安排。</div><div class="result-grid"><div class="panel"><h2>照顧優先待辦</h2><p class="muted">先從前 3 項開始，依實際情況請專業團隊確認。建議時間是家庭安排順序，不是臨床就醫期限。</p><div class="action-cards">'+cards+'</div></div><div class="result-side"><div class="panel"><h2>與家人先討論這三件事</h2>'+first.map((x,i)=>'<p><b>'+escape(x.title)+'</b>：誰可以負責？何時聯繫？誰當備援？</p>').join('')+'</div><div class="panel"><h2>對應的可用資源</h2>'+rcards+'<a class="btn secondary" href="#resources">查看完整申請流程</a></div><div class="panel"><h2>準備諮詢時帶上</h2>'+list(['近期生活變化與照顧困難的具體例子','現有藥物、就醫紀錄（如有）與服務使用狀況','家庭照顧人力、休息需求與想優先處理的事情'])+'<p class="task-hint">申請資格與所需證明以主管機關及正式評估為準。</p></div></div></div><div class="result-footer"><button class="btn secondary" id="editSurvey">修改答案</button><button class="btn secondary" id="restartSurvey">重新盤點</button><a href="#plan" class="btn primary">查看我的清單</a></div><p class="privacy-note">只有在你按下「加入我的行動清單」時，才會在本機保存建議事項（不保存答案）；下載／列印由你的裝置完成。</p>';
+ showSurvey('result');window.scrollTo({top:0,behavior:'smooth'});
+}
+function exportText(){
+ if(!lastResult)return;const r=lastResult;const data=['陪你一起-家庭照顧管理平台 4.0｜個人化照顧行動計畫','（依自填需求產生，非診斷、長照等級或補助資格判定）','', '優先偏好：'+r.goal,'需要關注：'+r.needs.join('、'),'','【行動建議】',...r.actions.flatMap((x,i)=>[(i+1)+'. ['+timing[x.when][0]+'] '+x.title,'原因：'+x.reason,'做法：'+x.doIt,x.resource?'資訊：'+serviceInfo[x.resource].url:'','']), '【資源】',...r.resources.flatMap(k=>[serviceInfo[k].name,serviceInfo[k].body,serviceInfo[k].url,'']), '緊急：危及生命 119；走失或立即人身傷害風險 110。突然混亂或其他急性改變儘速就醫。','本計畫含照顧需求資訊，請在自有裝置保存，分享前確認長輩及家庭隱私。'].join('\r\n');
+ const blob=new Blob(['\uFEFF',data],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='陪你一起_我的照顧行動計畫.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);$('exportMessage').textContent='已產生文字檔下載。請留意共用裝置與分享時的隱私。';
+}
+$('beginAssessment').addEventListener('click',()=>{stepIndex=0;renderWizard();wizardTop()});
+$('assessmentBack').addEventListener('click',()=>{if(stepIndex===0){showSurvey('start');return;}stepIndex--;renderWizard();wizardTop();});
+$('assessmentNext').addEventListener('click',()=>{if(stepIndex===0&&surveyAnswers.urgent!=='none'){if(!surveyAnswers.urgent)$('wizardError').textContent='請選擇目前的安全情況。';return;}const missing=surveySteps[stepIndex].questions.find(q=>!hasAnswer(q));if(missing){$('wizardError').textContent='尚有題目未填寫；不確定時請選「不確定」。';document.querySelector('[data-question="'+missing.id+'"] input')?.focus();return;}if(stepIndex===surveySteps.length-1)renderResult();else{stepIndex++;renderWizard();wizardTop();}});
+$('quitAssessment').addEventListener('click',()=>{if(Object.keys(surveyAnswers).length&&!confirm('離開並清除本次填答？'))return;resetSurvey();});
+$('assessmentWizard').addEventListener('change',e=>{const id=e.target.dataset.survey;if(!id)return;surveyAnswers[id]=e.target.value;$('wizardError').textContent='';updateWizardProgress();renderSafetyGate();});
+$('assessmentResult').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!lastResult)return;
+ if(b.id==='editSurvey'){stepIndex=3;renderWizard();wizardTop();}
+ else if(b.id==='restartSurvey'){if(confirm('清除本次填答並重新盤點？已另外加入的待辦清單不受影響。'))resetSurvey();}
+ else if(b.id==='downloadCarePlan')exportText();
+ else if(b.id==='printCarePlan'){document.body.classList.add('print-assessment');window.print();document.body.classList.remove('print-assessment');}
+ else if(b.id==='savePersonal'){if(personal.items.length&&!confirm('以本次建議更新個人化清單？相同行動會保留已完成狀態。'))return;const old=new Map(personal.items.map(x=>[x.id,x.done]));personal.items=lastResult.actions.map(x=>({id:x.id,title:x.title,done:!!old.get(x.id)}));const saved=persistPersonal();renderPersonal();$('exportMessage').textContent=saved?'已將 '+personal.items.length+' 項建議加入本機行動清單。不會儲存問卷答案。':'已加入本頁清單，但瀏覽器未允許持久儲存；重新整理後可能消失。';}
+});
+$('personalPlan').addEventListener('change',e=>{if(e.target.dataset.personalIndex===undefined)return;const item=personal.items[Number(e.target.dataset.personalIndex)];if(!item)return;const i=e.target.dataset.personalIndex;item.done=e.target.checked;persistPersonal();renderPersonal();document.querySelector('[data-personal-index="'+i+'"]')?.focus({preventScroll:true});});
+$('personalPlan').addEventListener('click',e=>{if(e.target.id==='clearPersonal'&&confirm('確定清除個人化行動清單？原本的通用照顧清單不會變更。')){personal.items=[];try{localStorage.removeItem(personalKey)}catch{}renderPersonal();}});
+renderPersonal();
+
+/* 陪你一起 V3.0：單機家庭照顧管理。記錄與分工，不做臨床判讀。 */
+const workspaceTypes=['journal','health','tasks','appointments','expenses'];
+const workspaceLabels={journal:'每日照顧日誌',health:'健康變化紀錄',tasks:'家庭分工',appointments:'回診提醒',expenses:'照顧支出'};
+const recordLabel={journal:'日誌',health:'健康紀錄',tasks:'分工',appointments:'回診',expenses:'支出'};
+const careStoreKey='careTogetherWorkspace.v3';
+const dateFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'});
+const timeFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function twDate(d=new Date()){const p=Object.fromEntries(dateFormatter.formatToParts(d).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;}
+function twTime(){return timeFormatter.format(new Date());}
+function addDays(key,n){const [y,m,d]=key.split('-').map(Number);const z=new Date(Date.UTC(y,m-1,d+n,12));return z.toISOString().slice(0,10);}
+function fmtDate(key){return key?key.replace(/-/g,'/'):'未設定日期';}
+function fmtDateShort(key){return key?key.slice(5).replace('-','/'):'—';}
+function nowKey(){return twDate();}
+const cash=n=>'NT$ '+Number(n||0).toLocaleString('zh-TW',{maximumFractionDigits:0});
+const uid=()=>('r'+(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):Date.now().toString(36)+Math.random().toString(36).slice(2)));
+const categories={
+ journal:['整體照顧','飲食飲水','睡眠','如廁與清潔','活動與外出','情緒與溝通','用藥紀錄','其他'],
+ health:['血壓','心跳','體溫','血氧','血糖','體重','症狀觀察','其他觀察'],
+ tasks:['日常照顧','陪診與領藥','採買與餐食','居家安全','長照申請','喘息與替手','財務與行政','其他'],
+ expenses:['醫療與藥品','長照與看護','營養與餐食','輔具與耗材','交通','居家環境','其他'],
+ statusJournal:['如常','需要提醒／協助','與平常不同','未確認'],
+ statusTasks:['待處理','進行中','已完成'],
+ statusAppointments:['待回診','已完成','取消']
+};
+const healthInfo={'血壓':{unit:'mmHg',label:'收縮壓',second:true},'心跳':{unit:'次／分',label:'量測值'},'體溫':{unit:'°C',label:'量測值'},'血氧':{unit:'%',label:'量測值'},'血糖':{unit:'mg/dL',label:'量測值'},'體重':{unit:'kg',label:'量測值'},'症狀觀察':{unit:'',observe:true},'其他觀察':{unit:'',observe:true}};
+const f=(id,label,type='text',opts={})=>({id,label,type,...opts});
+const defs={
+ journal:{fields:[f('date','日期','date',{required:true}),f('time','時間','time'),f('category','照顧主題','select',{values:categories.journal,required:true}),f('status','觀察情況','select',{values:categories.statusJournal,required:true}),f('note','照顧內容與觀察','textarea',{required:true,max:2000,placeholder:'例如：今天完成哪些照顧？長輩有什麼反應？需要交接什麼？'}),f('caregiver','紀錄者暱稱','text',{max:40,placeholder:'例如：女兒、小明'})],pairs:[['date','time'],['category','status']]},
+ health:{fields:[f('date','量測／觀察日期','date',{required:true}),f('time','時間','time'),f('metric','紀錄項目','select',{values:categories.health,required:true}),f('value','量測值','number',{max:1000000000,step:'any',dynamic:true}),f('value2','舒張壓','number',{max:1000000000,step:'any',dynamic:true}),f('context','量測情境','text',{max:120,placeholder:'例如：早餐前、休息後（如有）'}),f('note','症狀、變化或備註','textarea',{max:2000,placeholder:'記錄實際觀察、發生情境及已採取的行動，不推測診斷。'}),f('caregiver','紀錄者暱稱','text',{max:40})],pairs:[['date','time']]},
+ tasks:{fields:[f('title','工作內容','text',{required:true,max:140,placeholder:'例如：陪同回診、準備晚餐'}),f('category','分工類別','select',{required:true,values:categories.tasks}),f('owner','負責人暱稱','text',{required:true,max:40,placeholder:'例如：哥哥、媽媽、照服員'}),f('date','期限','date'),f('time','時間','time'),f('status','進度','select',{required:true,values:categories.statusTasks}),f('note','備援／交接說明','textarea',{max:2000,placeholder:'如果無法完成，誰可接手？需準備什麼？'})],pairs:[['date','time']]},
+ appointments:{fields:[f('date','回診日期','date',{required:true}),f('time','回診時間','time'),f('location','醫療院所／地點','text',{required:true,max:140,placeholder:'例如：某醫院'}),f('department','科別／門診','text',{max:100,placeholder:'例如：神經內科'}),f('title','目的／行程名稱','text',{required:true,max:140,placeholder:'例如：例行回診'}),f('owner','陪診人暱稱','text',{max:40}),f('status','行程狀態','select',{required:true,values:categories.statusAppointments}),f('note','要問的問題與準備事項','textarea',{max:2000,placeholder:'可記下要詢問醫療人員的事項。'})],pairs:[['date','time']]},
+ expenses:{fields:[f('date','支出日期','date',{required:true}),f('category','支出類別','select',{required:true,values:categories.expenses}),f('title','支出項目','text',{required:true,max:140,placeholder:'例如：居家服務費、交通'}),f('amount','支出金額（NT$）','number',{required:true,max:1000000000,step:'1'}),f('subsidy','已領補助／退費（NT$）','number',{max:1000000000,step:'1',help:'僅填已實際收到、屬於此筆支出的金額。'}),f('owner','付款人暱稱','text',{max:40}),f('note','備註','textarea',{max:1000,placeholder:'可記下付款方式或憑證存放位置，不填信用卡或帳號。'})],pairs:[['amount','subsidy']]}
+};
+function newProfile(name='我的家人',id=uid()){return {id,name,...Object.fromEntries(workspaceTypes.map(t=>[t,[]]))}}
+function emptyWorkspace(){const p=newProfile();return {version:3,active:p.id,profiles:[p]};}
+function validDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const [y,m,d]=s.split('-').map(Number);if(y<1900||y>2199)return false;const v=new Date(Date.UTC(y,m-1,d));return v.getUTCFullYear()===y&&v.getUTCMonth()===m-1&&v.getUTCDate()===d;}
+function validTime(s){return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s)}
+function validId(id){return typeof id==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(id)}
+function normalizeRecord(type,raw,existingId){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('紀錄格式錯誤');
+ const record={id:existingId||raw.id||uid()};
+ if(!validId(record.id))throw new Error('紀錄識別資料無效');
+ for(const field of defs[type].fields){
+  let val=raw[field.id]??'';
+  if(typeof val!=='string'&&typeof val!=='number')throw new Error(field.label+'格式錯誤');
+  val=String(val).trim();
+  if(field.required&&val==='')throw new Error('請填寫「'+field.label+'」。');
+  if(field.type==='select'&&val&&!field.values.includes(val))throw new Error('「'+field.label+'」選項無效。');
+  if(field.type==='date'&&val&&!validDate(val))throw new Error('請填寫有效日期。');
+  if(field.type==='time'&&val&&!validTime(val))throw new Error('請填寫有效時間。');
+  if(field.type==='number'){
+   if(val!==''){const n=Number(val);if(!Number.isFinite(n)||n<0||n>field.max||(field.step==='1'&&!Number.isInteger(n)))throw new Error('「'+field.label+'」格式或範圍無效。');val=String(n);}
+  }else if(field.max&&val.length>field.max)throw new Error('「'+field.label+'」字數超過上限。');
+  record[field.id]=val;
+ }
+ if(type==='health'){
+  const h=healthInfo[record.metric];
+  if(!h)throw new Error('健康紀錄項目無效。');
+  if(h.observe){record.value='';record.value2='';if(!record.note)throw new Error('請填寫實際觀察內容。');}
+  else {if(record.value==='')throw new Error('請填寫實際量測值；若未量測，可改選症狀觀察。');if(h.second&&record.value2==='')throw new Error('血壓紀錄請填寫兩個量測值。');if(!h.second)record.value2='';}
+ }
+ if(type==='expenses'){record.amount=Number(record.amount);record.subsidy=Number(record.subsidy||0);if(record.subsidy>record.amount)throw new Error('同一筆支出的已領補助／退費不得大於支出。')}
+ return record;
+}
+function normalizeWorkspace(raw){
+ if(!raw||raw.version!==3||!Array.isArray(raw.profiles)||raw.profiles.length<1||raw.profiles.length>50)throw new Error('不是有效的 V3.0／V4.0 照顧備份格式。');
+ const profiles=[],pids=new Set();
+ let total=0;
+ for(const p of raw.profiles){
+  if(!p||!validId(p.id)||pids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.trim().length>24)throw new Error('照顧對象格式無效或重複。');
+  const np=newProfile(p.name.trim(),p.id);pids.add(p.id);
+  for(const t of workspaceTypes){
+   if(!Array.isArray(p[t]))throw new Error('備份缺少 '+workspaceLabels[t]+' 資料。');
+   total+=p[t].length;if(total>5000)throw new Error('本版最多支援 5,000 筆匯入紀錄。');
+   const ids=new Set();np[t]=p[t].map(x=>{if(!validId(x?.id)||ids.has(x.id))throw new Error('紀錄識別資料無效或重複。');ids.add(x.id);return normalizeRecord(t,x,x.id)});
+  }
+  profiles.push(np);
+ }
+ return {version:3,active:pids.has(raw.active)?raw.active:profiles[0].id,profiles};
+}
+let workspace=emptyWorkspace(),storageIssue='',storageInvalid=false;
+try{const raw=localStorage.getItem(careStoreKey);if(raw){try{workspace=normalizeWorkspace(JSON.parse(raw));}catch{storageIssue='讀取原有資料失敗。為避免覆蓋舊資料，目前為暫存模式；請透過有效備份匯入恢復。';storageInvalid=true;}}else{localStorage.setItem(careStoreKey,JSON.stringify(workspace));}}catch{storageIssue='瀏覽器未允許本機資料保存。使用中的資料僅暫存於頁面，關閉或重新整理可能遺失；請先下載備份。';}
+function currentProfile(){return workspace.profiles.find(p=>p.id===workspace.active)||workspace.profiles[0];}
+function updateStorageNotice(){const el=$('storageNotice');if(el)el.textContent=storageIssue;if($('contextStatusText')){$('contextStatusText').textContent=storageIssue?'無法本機保存，請備份':'資料僅儲存在本機';$('contextStatus').classList.toggle('storage-warn',!!storageIssue);}document.querySelectorAll('.data-local').forEach(x=>{x.textContent=storageIssue?'目前無法本機保存 · 請立即備份':'本機資料 · 未同步至其他裝置';x.classList.toggle('storage-warn',!!storageIssue);});}
+function saveWorkspace(force=false){
+ if(storageInvalid&&!force){updateStorageNotice();return false;}
+ try{localStorage.setItem(careStoreKey,JSON.stringify(workspace));storageIssue='';storageInvalid=false;updateStorageNotice();return true;}
+ catch{storageIssue='無法保存到瀏覽器；這次修改僅暫存於頁面。請到資料管理下載備份，避免遺失。';updateStorageNotice();return false;}
+}
+const workFilters={},editing={},formDirty={};
+function defaultFilter(type){return {q:'',category:'all',status:'all',month:type==='expenses'?nowKey().slice(0,7):''};}
+for(const t of workspaceTypes){workFilters[t]=defaultFilter(t);editing[t]=null;formDirty[t]=false}
+function navActive(){const id=location.hash.slice(1);return valid.includes(id)?id:'guide'}
+function renderWorkNav(){const id=navActive();document.querySelectorAll('[data-work-nav]').forEach(el=>el.innerHTML=['home',...workspaceTypes,'settings'].map(t=>'<a href="#'+t+'" '+(t===id?'aria-current="page"':'')+'>'+escape(t==='home'?'工作台':t==='settings'?'資料管理':workspaceLabels[t])+'</a>').join(''));}
+function renderProfileToolbars(){
+ const p=currentProfile();const opts=workspace.profiles.map(x=>'<option value="'+escape(x.id)+'" '+(x.id===p.id?'selected':'')+'>'+escape(x.name)+'</option>').join('');
+ document.querySelectorAll('[data-profile-toolbar]').forEach((el,i)=>el.innerHTML='<div class="profile-selector"><label for="profileSwitch'+i+'">照顧對象</label><select id="profileSwitch'+i+'" data-profile-switch>'+opts+'</select><a href="#settings">管理對象</a></div><div class="data-local"></div>');updateStorageNotice();
+}
+function changeProfile(id){if(id===workspace.active)return;if(!workspace.profiles.some(p=>p.id===id))return;const active=navActive();if(active==='handoff'&&['handoffTo','handoffBy','handoffNote'].some(k=>$(k).value.trim())&&!confirm('切換照顧對象會清除未匯出的交接補充內容，確定切換？')){renderProfileToolbars();return;}if(formDirty[active]&&!confirm('切換照顧對象將放棄目前未儲存的表單內容，確定切換？')){renderProfileToolbars();return;}workspace.active=id;saveWorkspace();for(const t of workspaceTypes){workFilters[t]=defaultFilter(t);editing[t]=null;formDirty[t]=false;}renderEverything();}
+const dateOrder=(r)=>(r.date||'9999-99-99')+'T'+(r.time||'00:00');
+const newest=(a,b)=>dateOrder(b).localeCompare(dateOrder(a));
+const oldest=(a,b)=>dateOrder(a).localeCompare(dateOrder(b));
+const net=r=>Number(r.amount)-Number(r.subsidy);
+const openTask=r=>r.status!=='已完成';
+const pendingAppt=r=>r.status==='待回診';
+function dueChip(text,kind=''){return '<span class="due-chip '+kind+'">'+escape(text)+'</span>';}
+function taskChip(r){if(!openTask(r))return dueChip('已完成','done');if(r.date&&r.date<nowKey())return dueChip('逾期未完成','overdue');return dueChip(r.status);}
+function appointmentChip(r){if(r.status==='已完成')return dueChip('已完成','done');if(r.status==='取消')return dueChip('取消');if(r.date<nowKey())return dueChip('日期已過・待確認','overdue');return dueChip(r.date===nowKey()?'今天':'待回診');}
+function metricCard(href,label,value,hint,icon){return '<a class="metric-card" href="#'+href+'"><div class="metric-head"><span>'+escape(label)+'</span><span class="metric-icon">'+icon+'</span></div><strong class="metric-value">'+escape(value)+'</strong><span class="metric-hint">'+escape(hint)+'</span></a>';}
+function summaryTile(label,value){return '<div class="summary-tile"><span>'+escape(label)+'</span><strong>'+escape(value)+'</strong></div>';}
+function emptyDash(text,href,linkText){return '<div class="dash-empty"><p>'+escape(text)+'</p><a href="#'+href+'" class="btn secondary small-btn">'+escape(linkText)+'</a></div>';}
+function healthVal(r){const h=healthInfo[r.metric];return h.observe?'觀察紀錄':r.metric==='血壓'?r.value+' / '+r.value2+' '+h.unit:r.value+' '+h.unit;}
+function dateLine(r){return (r.date?fmtDate(r.date):'無指定期限')+(r.time?' '+r.time:'');}
+function barChart(rows){
+ const sums={};for(const r of rows){sums[r.category]=(sums[r.category]||0)+net(r);}
+ const vals=Object.entries(sums).sort((a,b)=>b[1]-a[1]);
+ if(!vals.length)return '<p class="muted">尚無支出明細。</p>';
+ const max=Math.max(...vals.map(x=>x[1]),1);
+ return vals.map(([k,v])=>'<div class="expense-bar-row"><span>'+escape(k)+'</span><div class="expense-track" aria-hidden="true"><div class="expense-fill" style="width:'+Math.round(v/max*100)+'%"></div></div><strong>'+cash(v)+'</strong></div>').join('');
+}
+function renderDashboard(){
+ const p=currentProfile(),today=nowKey(),month=today.slice(0,7),todayLogs=p.journal.filter(r=>r.date===today),healthToday=p.health.filter(r=>r.date===today),tasks=p.tasks.filter(openTask).sort((a,b)=>(a.date||'9999-99-99').localeCompare(b.date||'9999-99-99')),overdue=tasks.filter(r=>r.date&&r.date<today).length,upcoming=p.appointments.filter(r=>pendingAppt(r)&&r.date>=today).sort(oldest),weekAppts=upcoming.filter(r=>r.date<=addDays(today,6)),monthEx=p.expenses.filter(r=>r.date.startsWith(month)),gross=monthEx.reduce((n,r)=>n+r.amount,0),refund=monthEx.reduce((n,r)=>n+r.subsidy,0);
+ $('todayWeekday').textContent=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',weekday:'long'}).format(new Date());$('todayDate').textContent=fmtDate(today);
+ $('workMetrics').innerHTML=metricCard('journal','今日日誌',todayLogs.length+' 筆','健康紀錄 '+healthToday.length+' 筆','▤')+metricCard('tasks','待完成分工',tasks.length+' 項',overdue?'有 '+overdue+' 項已逾期':'查看家庭待辦','✓')+metricCard('appointments','未來 7 天回診',weekAppts.length+' 次',upcoming.length?'下次：'+fmtDateShort(upcoming[0].date):'尚無待回診行程','◷')+metricCard('expenses','本月家庭實付',cash(gross-refund),'支出扣除已領補助／退費','＄');
+ $('dashboardTasks').innerHTML=tasks.length?tasks.slice(0,4).map(r=>'<div class="dash-row"><div><strong>'+escape(r.title)+'</strong><small>'+escape(r.owner)+' · '+escape(dateLine(r))+'</small></div>'+taskChip(r)+'</div>').join(''):emptyDash('目前沒有待完成的家庭分工。','tasks','建立分工');
+ const apptOverdue=p.appointments.filter(r=>pendingAppt(r)&&r.date<today).sort(oldest);
+ $('dashboardAppointments').innerHTML=(upcoming.length||apptOverdue.length)?[...apptOverdue,...upcoming].slice(0,4).map(r=>'<div class="dash-row"><div><strong>'+escape(r.title)+'</strong><small>'+escape(dateLine(r))+' · '+escape(r.location)+'</small></div>'+appointmentChip(r)+'</div>').join(''):emptyDash('尚未安排回診行程。','appointments','新增回診');
+ $('weekActivity').innerHTML='<div class="week-grid" aria-label="近七天日誌筆數">'+Array.from({length:7},(_,i)=>{const d=addDays(today,i-6),n=p.journal.filter(r=>r.date===d).length;return '<div class="week-day '+(d===today?'today':'')+'"><small>'+fmtDateShort(d)+'</small><b>'+n+'</b><em>筆日誌</em></div>'}).join('')+'</div>';
+ const recent=[...p.journal.map(r=>({...r,recordType:'日誌'})),...p.health.map(r=>({...r,recordType:'健康'}))].sort(newest).slice(0,3);
+ $('dashboardRecords').innerHTML=recent.length?recent.map(r=>'<div class="dash-row"><div><strong>'+escape(r.recordType==='日誌'?r.category:r.metric+' · '+healthVal(r))+'</strong><small>'+escape(dateLine(r))+'</small></div>'+dueChip(r.recordType)+'</div>').join(''):emptyDash('新增第一筆照顧日誌或健康觀察。','journal','開始記錄');
+ $('dashboardExpenses').innerHTML=monthEx.length?'<div class="dash-row"><div><small>本月家庭實付</small><strong class="amount-display">'+cash(gross-refund)+'</strong></div><div><small>總支出／已領補助</small><strong>'+cash(gross)+' / '+cash(refund)+'</strong></div></div>'+barChart(monthEx):emptyDash('本月尚無支出紀錄。','expenses','新增費用');
+ updateStorageNotice();
+}
+function initialValue(type,field){
+ if(field.id==='date')return nowKey();if(field.id==='time')return type==='journal'||type==='health'?twTime():'';
+ if(field.type==='select')return field.values[0];if(field.id==='subsidy')return '0';return '';
+}
+const fieldHtml=(type,field,value)=>{
+ const id='field-'+type+'-'+field.id;
+ const label=escape(field.label)+(field.required?' <span aria-hidden="true">*</span>':'');
+ let input='';
+ const required=field.required?' required':'';
+ if(field.type==='select')input='<select id="'+id+'" name="'+field.id+'"'+required+'>'+field.values.map(v=>'<option value="'+escape(v)+'" '+(String(value)===v?'selected':'')+'>'+escape(v)+'</option>').join('')+'</select>';
+ else if(field.type==='textarea')input='<textarea id="'+id+'" name="'+field.id+'" maxlength="'+field.max+'" rows="3"'+required+' placeholder="'+escape(field.placeholder||'')+'">'+escape(value)+'</textarea>';
+ else {
+  const bound=field.type==='number'?' min="0" max="'+field.max+'" step="'+field.step+'"':field.type==='date'?' min="1900-01-01" max="2199-12-31"':field.max?' maxlength="'+field.max+'"':'';
+  input='<input id="'+id+'" name="'+field.id+'" type="'+field.type+'" value="'+escape(value)+'"'+required+bound+' placeholder="'+escape(field.placeholder||'')+'">';
+ }
+ return '<div class="field" data-field="'+field.id+'"><label for="'+id+'">'+label+'</label>'+input+(field.help?'<span class="field-help">'+escape(field.help)+'</span>':'')+'</div>';
+};
+function renderForm(type,record=null){
+ editing[type]=record?.id||null;formDirty[type]=false;
+ const d=defs[type],used=new Set(),html=[];
+ for(const field of d.fields){if(used.has(field.id))continue;const pair=d.pairs.find(x=>x[0]===field.id);if(pair){html.push('<div class="field-row">'+pair.map(k=>{used.add(k);const fi=d.fields.find(x=>x.id===k);return fieldHtml(type,fi,record?.[k]??initialValue(type,fi))}).join('')+'</div>')}else{used.add(field.id);html.push(fieldHtml(type,field,record?.[field.id]??initialValue(type,field)));}}
+ $(type+'FormPanel').innerHTML='<h2>'+escape((record?'編輯':'新增')+recordLabel[type])+'</h2><p>記錄於：'+escape(currentProfile().name)+'</p><form class="managed-form" data-manage-form="'+type+'">'+html.join('')+'<div class="form-actions"><button type="submit" class="btn primary">'+(record?'儲存修改':'儲存'+recordLabel[type])+'</button>'+(record?'<button type="button" class="btn secondary" data-cancel-edit="'+type+'">取消編輯</button>':'')+'<button type="button" class="btn secondary v4-mobile-close" data-close-form="'+type+'">收起表單</button></div></form><p class="form-feedback" id="'+type+'Feedback" role="status"></p>';
+ if(type==='health')renderHealthFields();
+}
+function renderHealthFields(){
+ const m=$('field-health-metric').value,h=healthInfo[m];
+ const v=$('field-health-value'),v2=$('field-health-value2'),note=$('field-health-note');
+ v.closest('.field').hidden=!!h.observe;v2.closest('.field').hidden=!h.second;
+ v.required=!h.observe;v2.required=!!h.second;note.required=!!h.observe;
+ const label=v.closest('.field').querySelector('label');label.textContent=(h.label||'量測值')+(h.unit?'（'+h.unit+'）':'')+' *';
+ v2.closest('.field').querySelector('label').textContent='舒張壓（mmHg） *';
+ note.closest('.field').querySelector('label').textContent='症狀、變化或備註'+(h.observe?' *':'');
+ if(h.observe){v.value='';v2.value='';}
+ if(!h.second)v2.value='';
+}
+function feedback(type,msg,error=false){const el=$(type+'Feedback');if(el){el.textContent=msg;el.classList.toggle('error',error)}}
+function scrollToForm(type){const el=$(type+'FormPanel');el.classList.add('mobile-open');el.scrollIntoView({behavior:'smooth',block:'start'});el.querySelector('input,select,textarea')?.focus({preventScroll:true});}
+function beginNew(type){if(formDirty[type]&&!confirm('清除尚未儲存的表單內容，建立新的紀錄？'))return;renderForm(type);scrollToForm(type);}
+function getRows(type){
+ const f=workFilters[type],q=f.q.toLowerCase().trim(),list=currentProfile()[type].filter(r=>{
+  if(f.month&&!(r.date||'').startsWith(f.month))return false;
+  if(f.status==='open'&&((type==='tasks'&&!openTask(r))||(type==='appointments'&&!pendingAppt(r))))return false;
+  if(f.status!=='all'&&f.status!=='open'&&r.status!==f.status)return false;
+  if(f.category!=='all'&&(type==='health'?r.metric:r.category)!==f.category)return false;
+  if(q&&!Object.values(r).filter((_,i)=>i!==0).join(' ').toLowerCase().includes(q))return false;
+  return true;
+ });
+ if(type==='tasks')return list.sort((a,b)=>Number(!openTask(a))-Number(!openTask(b))||oldest(a,b));
+ if(type==='appointments')return list.sort((a,b)=>Number(!pendingAppt(a))-Number(!pendingAppt(b))||oldest(a,b));
+ return list.sort(newest);
+}
+function filterSelect(type,k,label,vals){const id='filter-'+type+'-'+k;return '<div class="filter-field"><label for="'+id+'">'+label+'</label><select id="'+id+'" data-filter-type="'+type+'" data-filter-key="'+k+'">'+vals.map(([v,l])=>'<option value="'+escape(v)+'" '+(workFilters[type][k]===v?'selected':'')+'>'+escape(l)+'</option>').join('')+'</select></div>'}
+function renderFilters(type){
+ const f=workFilters[type],id='filter-'+type+'-q';
+ let html='<div class="filter-field filter-search"><label for="'+id+'">搜尋紀錄</label><input type="search" id="'+id+'" data-filter-type="'+type+'" data-filter-key="q" placeholder="搜尋關鍵字" value="'+escape(f.q)+'"></div>';
+ if(type==='journal'||type==='health'||type==='expenses'){const id='filter-'+type+'-month';html+='<div class="filter-field"><label for="'+id+'">月份（留空＝全部）</label><input id="'+id+'" type="month" data-filter-type="'+type+'" data-filter-key="month" value="'+escape(f.month)+'"></div>';}
+ if(type==='health')html+=filterSelect(type,'category','項目',[['all','全部項目'],...categories.health.map(x=>[x,x])]);
+ if(type==='journal'||type==='expenses')html+=filterSelect(type,'category','類別',[['all','全部類別'],...categories[type].map(x=>[x,x])]);
+ if(type==='tasks')html+=filterSelect(type,'status','進度',[['all','全部進度'],['open','未完成'],...categories.statusTasks.map(x=>[x,x])]);
+ if(type==='appointments')html+=filterSelect(type,'status','狀態',[['all','全部行程'],...categories.statusAppointments.map(x=>[x,x])]);
+ html+='<button class="btn secondary small-btn" data-filter-reset="'+type+'">重設</button>';
+ $(type+'Filters').innerHTML=html;
+}
+function renderSummary(type,rows){
+ const all=currentProfile()[type],today=nowKey();
+ let tiles=[];
+ if(type==='journal')tiles=[['今日照顧日誌',all.filter(r=>r.date===today).length+' 筆'],['全部日誌',all.length+' 筆'],['目前篩選',rows.length+' 筆']];
+ if(type==='health'){const latest=all.slice().sort(newest)[0];tiles=[['今日觀察紀錄',all.filter(r=>r.date===today).length+' 筆'],['最近紀錄日期',latest?fmtDate(latest.date):'尚無紀錄'],['目前篩選',rows.length+' 筆']];}
+ if(type==='tasks')tiles=[['待完成',all.filter(openTask).length+' 項'],['已逾期未完成',all.filter(r=>openTask(r)&&r.date&&r.date<today).length+' 項'],['已完成',all.filter(r=>!openTask(r)).length+' 項']];
+ if(type==='appointments')tiles=[['未來 7 天回診',all.filter(r=>pendingAppt(r)&&r.date>=today&&r.date<=addDays(today,6)).length+' 次'],['日期已過待確認',all.filter(r=>pendingAppt(r)&&r.date<today).length+' 次'],['目前篩選',rows.length+' 筆']];
+ if(type==='expenses'){const gross=rows.reduce((n,r)=>n+r.amount,0),refund=rows.reduce((n,r)=>n+r.subsidy,0);tiles=[['篩選範圍總支出',cash(gross)],['已領補助／退費',cash(refund)],['家庭實付淨額',cash(gross-refund)]];$('expenseChart').innerHTML='<h3>篩選範圍支出分布（家庭實付）</h3>'+barChart(rows);}
+ $(type+'Summary').innerHTML=tiles.map(x=>summaryTile(...x)).join('');
+}
+function recordCard(type,r){
+ let title='',badge='',meta=[],body='',measurement='';
+ if(type==='journal'){title=r.category;badge=dueChip(r.status);meta=[dateLine(r),r.caregiver?'紀錄：'+r.caregiver:''];body=r.note;}
+ if(type==='health'){title=r.metric;badge=dueChip(healthInfo[r.metric].observe?'觀察':'量測');meta=[dateLine(r),r.caregiver?'紀錄：'+r.caregiver:'',r.context];measurement=healthInfo[r.metric].observe?'':'<div class="measurement">'+escape(healthVal(r))+'</div>';body=r.note;}
+ if(type==='tasks'){title=r.title;badge=taskChip(r);meta=[r.category,'負責：'+r.owner,'期限：'+dateLine(r)];body=r.note;}
+ if(type==='appointments'){title=r.title;badge=appointmentChip(r);meta=[dateLine(r),r.location,r.department,r.owner?'陪診：'+r.owner:''];body=r.note;}
+ if(type==='expenses'){title=r.title;badge='<span class="amount-display">'+cash(net(r))+'</span>';meta=[fmtDate(r.date),r.category,r.owner?'付款：'+r.owner:'','總支出 '+cash(r.amount),'已領補助／退費 '+cash(r.subsidy)];body=r.note;}
+ const act=(a,name,cls='')=>'<button type="button" class="'+cls+'" data-record-action="'+a+'" data-record-type="'+type+'" data-record-id="'+escape(r.id)+'">'+name+'</button>';
+ let actions=act('edit','編輯')+act('delete','刪除','danger-outline');
+ if(type==='tasks')actions=act('toggle',openTask(r)?'標為完成':'重新開啟','primary-action')+actions;
+ if(type==='appointments')actions=(pendingAppt(r)?act('complete','標為完成','primary-action')+act('calendar','下載行事曆提醒'):(r.status==='已完成'?act('reopen','重新開啟'):'') )+actions;
+ return '<article class="record-card '+(r.status==='已完成'?'done':'')+'"><div class="record-top"><h3>'+escape(title)+'</h3>'+badge+'</div><div class="record-meta">'+meta.filter(Boolean).map(x=>'<span>'+escape(x)+'</span>').join('')+'</div>'+measurement+(body?'<p class="record-content">'+escape(body)+'</p>':'')+'<div class="record-divider"></div><div class="record-actions">'+actions+'</div></article>';
+}
+function renderModuleList(type){
+ const rows=getRows(type);renderSummary(type,rows);
+ $(type+'List').innerHTML='<div class="record-count">共 '+rows.length+' 筆符合目前篩選條件</div>'+(rows.length?rows.map(r=>recordCard(type,r)).join(''):'<div class="record-empty"><b>目前沒有符合的紀錄</b><p>可新增'+escape(recordLabel[type])+'，或調整搜尋與篩選條件。</p></div>');
+}
+function renderModule(type){renderFilters(type);renderModuleList(type);renderForm(type);}
+function renderProfiles(){
+ const p=currentProfile();$('profileList').innerHTML=workspace.profiles.map(x=>{const n=workspaceTypes.reduce((v,k)=>v+x[k].length,0);return '<div class="profile-card '+(x.id===p.id?'selected':'')+'"><div><b>'+escape(x.name)+'</b><small>'+n+' 筆紀錄'+(x.id===p.id?' · 使用中':'')+'</small></div><div class="record-actions">'+(x.id!==p.id?'<button data-profile-action="switch" data-profile-id="'+x.id+'">切換</button>':'')+'<button data-profile-action="rename" data-profile-id="'+x.id+'">更名</button><button class="danger-outline" data-profile-action="delete" data-profile-id="'+x.id+'" '+(workspace.profiles.length===1?'disabled':'')+'>刪除</button></div></div>';}).join('');
+}
+function renderEverything(){renderProfileToolbars();renderWorkNav();renderDashboard();for(const t of workspaceTypes){renderModule(t);$(t+'FormPanel').classList.remove('mobile-open');}renderProfiles();if(v4Ready)renderV4Insights();}
+function onMutation(type,msg,resetForm=true){const saved=saveWorkspace();renderDashboard();renderModuleList(type);renderProfiles();if(resetForm){renderForm(type);$(type+'FormPanel').classList.remove('mobile-open');}feedback(type,msg+(saved?'':'（僅暫存，請先備份）'),!saved);if(typeof v4Ready!=='undefined'&&v4Ready){showV4Toast(msg+(saved?'':'（僅暫存，請先備份）'),!saved);renderV4Insights();}}
+function filterChanged(el){const type=el.dataset.filterType,k=el.dataset.filterKey;if(!workspaceTypes.includes(type)||!(k in workFilters[type]))return;workFilters[type][k]=el.value;renderModuleList(type);}
+function fileDownload(name,text,type){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([text],{type}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+const csvCell=v=>{let s=String(v??'');if(/^\s*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function exportExpenses(){const rows=getRows('expenses');const csv=[['日期','類別','項目','支出金額(NT$)','已領補助或退費(NT$)','家庭實付(NT$)','付款人','備註'],...rows.map(r=>[r.date,r.category,r.title,r.amount,r.subsidy,net(r),r.owner,r.note])].map(r=>r.map(csvCell).join(',')).join('\r\n');fileDownload('陪你一起_照顧支出明細.csv','\uFEFF'+csv,'text/csv;charset=utf-8');}
+function exportTasks(){const p=currentProfile();const rows=p.tasks.slice().sort(oldest);const content=['陪你一起｜家庭分工清單','照顧對象：'+p.name,'匯出日期：'+nowKey(),'這份清單可能含有照顧資訊，請在取得家庭成員同意、確認隱私後分享。','',...rows.flatMap(r=>['['+r.status+'] '+r.title,'負責：'+r.owner+'｜期限：'+dateLine(r),r.note?'備註：'+r.note:'',''])].join('\r\n');fileDownload('陪你一起_家庭分工清單.txt','\uFEFF'+content,'text/plain;charset=utf-8');}
+const icsEsc=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+const icsStamp=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+function foldCalendarLine(line){let out="",bytes=0;const enc=new TextEncoder();for(const ch of line){const n=enc.encode(ch).length;if(bytes+n>75){out+="\r\n ";bytes=1;}out+=ch;bytes+=n;}return out;}
+function makeCalendar(r){const allDay=!r.time;const start=allDay?'DTSTART;VALUE=DATE:'+r.date.replace(/-/g,''):'DTSTART:'+icsStamp(new Date(r.date+'T'+r.time+':00+08:00'));return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Care Together//Family Care//ZH-TW','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+r.id+'@care-together.local','DTSTAMP:'+icsStamp(new Date()),start,'SUMMARY:'+icsEsc(r.title||'家庭照顧回診'),'LOCATION:'+icsEsc(r.location),'DESCRIPTION:'+icsEsc([r.department,r.owner?'陪診：'+r.owner:'',r.note].filter(Boolean).join('\n')),'CLASS:PRIVATE','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P1D','DESCRIPTION:明天有家庭照顧行程','END:VALARM','END:VEVENT','END:VCALENDAR',''].map(foldCalendarLine).join('\r\n');}
+function exportCalendar(r){if(!confirm('下載的行事曆檔含有本次行程內容。匯入你選擇的行事曆後，資料可能由該服務保存；提醒是否出現取決於行事曆設定。確定下載？'))return;fileDownload('陪你一起_回診提醒.ics',makeCalendar(r),'text/calendar;charset=utf-8');}
+function backupData(){fileDownload('陪你一起_V4_照顧資料備份_'+nowKey()+'.json',JSON.stringify(workspace,null,2),'application/json;charset=utf-8');$('backupFeedback').textContent='已產生備份下載。請保存在安全且只有你可存取的位置。';}
+async function importBackup(file){
+ if(!file)return;
+ try{
+  if(file.size>8*1024*1024)throw new Error('備份超過 8 MB，本版無法匯入。');
+  let parsed;try{parsed=JSON.parse(await file.text());}catch{throw new Error('無法讀取 JSON 備份格式。');}
+  const ready=normalizeWorkspace(parsed);
+  if(!confirm('確定以此備份取代本機全部照顧資料？建議先下載目前備份。'))return;
+  workspace=ready;const saved=saveWorkspace(true);for(const t of workspaceTypes){workFilters[t]=defaultFilter(t);editing[t]=null;formDirty[t]=false;}renderEverything();$('backupFeedback').textContent=saved?'備份已成功匯入。':'備份已匯入至本頁暫存，但無法儲存至瀏覽器。';
+ }catch(e){$('backupFeedback').textContent='匯入失敗：'+e.message+' 原本資料未變更。';$('backupFeedback').classList.add('error');}
+ finally{$('importData').value='';}
+}
+function loadExample(){
+ const existing=workspace.profiles.find(x=>x.name==='示範家人（虛構）');if(existing){changeProfile(existing.id);$('demoFeedback').textContent='已切換至既有示範資料。';return;}
+ if(workspace.profiles.length>=50){$('demoFeedback').textContent='已達本機照顧對象上限。';return;}
+ const p=newProfile('示範家人（虛構）'),d=nowKey();
+ const add=(t,r)=>p[t].push(normalizeRecord(t,{...r,id:uid()}));
+ add('journal',{date:d,time:'08:30',category:'飲食飲水',status:'需要提醒／協助',note:'示範：早餐有人陪伴，午餐交接請留意本人偏好。',caregiver:'示範家人 A'});
+ add('journal',{date:addDays(d,-1),time:'20:30',category:'睡眠',status:'如常',note:'示範：依平常作息準備休息。',caregiver:'示範家人 B'});
+ add('journal',{date:addDays(d,-3),time:'10:00',category:'活動與外出',status:'如常',note:'示範：在家進行喜歡的活動。',caregiver:'示範家人 A'});
+ add('health',{date:d,time:'09:00',metric:'症狀觀察',context:'早餐後',note:'示範：紀錄實際觀察與回診時想討論的問題。',caregiver:'示範家人 A'});
+ add('health',{date:addDays(d,-2),time:'10:00',metric:'體重',value:'60',value2:'',note:'虛構量測值，僅供功能示範。'});
+ add('tasks',{date:d,time:'17:00',title:'準備晚餐與交接',category:'採買與餐食',owner:'示範家人 A',status:'進行中',note:'確認本人喜歡的餐食與明天照顧安排。'});
+ add('tasks',{date:addDays(d,2),title:'確認陪診與交通',category:'陪診與領藥',owner:'示範家人 B',status:'待處理',note:'若不能到場，提前與家人討論。'});
+ add('tasks',{date:addDays(d,-1),title:'整理緊急聯絡方式',category:'居家安全',owner:'示範家人 A',status:'已完成'});
+ add('appointments',{date:addDays(d,3),time:'10:30',location:'示範醫療院所',department:'例行門診',title:'示範回診',owner:'示範家人 B',status:'待回診',note:'整理近期觀察與問題。'});
+ add('expenses',{date:d,category:'交通',title:'示範：就醫交通',amount:'250',subsidy:'0',owner:'示範家人 A'});
+ add('expenses',{date:d,category:'輔具與耗材',title:'示範：日常用品',amount:'780',subsidy:'0',owner:'示範家人 B'});
+ add('expenses',{date:d,category:'長照與看護',title:'示範：照顧服務',amount:'2400',subsidy:'800',owner:'示範家人 A'});
+ workspace.profiles.push(p);workspace.active=p.id;saveWorkspace();for(const t of workspaceTypes){workFilters[t]=defaultFilter(t);editing[t]=null;formDirty[t]=false;}renderEverything();$('demoFeedback').textContent='已新增獨立的虛構示範對象，可回工作台體驗。';
+}
+document.addEventListener('submit',e=>{
+ const form=e.target,type=form.dataset.manageForm;if(type&&workspaceTypes.includes(type)){
+  e.preventDefault();const raw=Object.fromEntries(new FormData(form).entries());
+  try{const p=currentProfile(),old=editing[type];if(!old&&workspace.profiles.reduce((s,x)=>s+workspaceTypes.reduce((n,t)=>n+x[t].length,0),0)>=5000)throw new Error('已達本版 5,000 筆紀錄上限。請先備份並整理資料。');const r=normalizeRecord(type,raw,old||uid());if(old){const i=p[type].findIndex(v=>v.id===old);if(i<0)throw new Error('找不到原紀錄。');p[type][i]=r;}else{p[type].push(r);}onMutation(type,old?'已儲存修改。':'已新增'+recordLabel[type]+'。');}
+  catch(err){feedback(type,err.message,true);}
+ }
+ if(form.id==='newProfileForm'){e.preventDefault();const name=$('profileName').value.trim();if(!name||name.length>24){$('profileFeedback').textContent='請輸入 1–24 字的暱稱。';return;}if(workspace.profiles.length>=50){$('profileFeedback').textContent='已達 50 位照顧對象上限。';return;}const p=newProfile(name);workspace.profiles.push(p);workspace.active=p.id;saveWorkspace();for(const t of workspaceTypes){workFilters[t]=defaultFilter(t);editing[t]=null;formDirty[t]=false;}renderEverything();$('profileName').value='';$('profileFeedback').textContent='已建立並切換至「'+name+'」。';}
+});
+document.addEventListener('input',e=>{
+ const el=e.target;if(el.matches('[data-filter-key="q"]'))filterChanged(el);
+ const form=el.closest('[data-manage-form]');if(form)formDirty[form.dataset.manageForm]=true;
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.matches('[data-profile-switch]'))changeProfile(el.value);
+ if(el.matches('[data-filter-type]')&&el.dataset.filterKey!=='q')filterChanged(el);
+ if(el.id==='field-health-metric'){$('field-health-value').value='';$('field-health-value2').value='';renderHealthFields();}
+ if(el.id==='importData'){importBackup(el.files?.[0]);}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.new){beginNew(b.dataset.new);return;}
+ if(b.dataset.cancelEdit){const t=b.dataset.cancelEdit;if(formDirty[t]&&!confirm('放棄尚未儲存的修改？'))return;renderForm(t);return;}
+ if(b.dataset.filterReset){const t=b.dataset.filterReset;workFilters[t]=defaultFilter(t);renderFilters(t);renderModuleList(t);return;}
+ if(b.dataset.recordAction){const t=b.dataset.recordType,p=currentProfile();if(!workspaceTypes.includes(t))return;const r=p[t].find(x=>x.id===b.dataset.recordId);if(!r)return;const a=b.dataset.recordAction;
+  if(a==='edit'){if(formDirty[t]&&!confirm('目前表單尚未儲存，確定編輯另一筆？'))return;renderForm(t,r);scrollToForm(t);}
+  else if(a==='delete'){if(!confirm('確定刪除此筆'+recordLabel[t]+'？此動作無法復原。'))return;p[t]=p[t].filter(x=>x.id!==r.id);onMutation(t,'紀錄已刪除。',editing[t]===r.id||!formDirty[t]);}
+  else if(a==='toggle'&&t==='tasks'){r.status=openTask(r)?'已完成':'待處理';onMutation(t,'分工進度已更新。',editing[t]===r.id||!formDirty[t]);}
+  else if((a==='complete'||a==='reopen')&&t==='appointments'){r.status=a==='complete'?'已完成':'待回診';onMutation(t,'回診狀態已更新。',editing[t]===r.id||!formDirty[t]);}
+  else if(a==='calendar'&&t==='appointments')exportCalendar(r);
+ }
+ if(b.dataset.profileAction){const p=workspace.profiles.find(x=>x.id===b.dataset.profileId);if(!p)return;const a=b.dataset.profileAction;
+  if(a==='switch')changeProfile(p.id);
+  else if(a==='rename'){const n=prompt('輸入照顧對象的暱稱（1–24 字）',p.name);if(n===null)return;const x=n.trim();if(!x||x.length>24){$('profileFeedback').textContent='暱稱需為 1–24 字。';return;}p.name=x;saveWorkspace();renderProfileToolbars();renderProfiles();renderDashboard();if(v4Ready)renderV4Insights();$('profileFeedback').textContent='已更新照顧對象暱稱。';}
+  else if(a==='delete'&&workspace.profiles.length>1){const n=workspaceTypes.reduce((s,t)=>s+p[t].length,0);if(!confirm('確定刪除「'+p.name+'」與其 '+n+' 筆照顧紀錄？此動作無法復原，建議先備份。'))return;workspace.profiles=workspace.profiles.filter(x=>x.id!==p.id);if(workspace.active===p.id)workspace.active=workspace.profiles[0].id;saveWorkspace();for(const t of workspaceTypes){workFilters[t]=defaultFilter(t);editing[t]=null;formDirty[t]=false;}renderEverything();$('profileFeedback').textContent='已刪除照顧對象與相關紀錄。';}
+ }
+ if(b.id==='exportExpenses')exportExpenses();
+ if(b.id==='exportTasks')exportTasks();
+ if(b.id==='backupData')backupData();
+ if(b.id==='loadExample')loadExample();
+});
+document.addEventListener('click',e=>{const quick=e.target.closest('[data-quick]');if(!quick)return;const type=quick.dataset.quick;setTimeout(()=>{if(navActive()===type)scrollToForm(type)},120)});
+function routeWorkspace(){renderWorkNav();renderDashboard();const id=navActive();document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===id)a.setAttribute('aria-current','page');});}
+renderEverything();routeWorkspace();window.addEventListener('hashchange',routeWorkspace);
+
+/* V4.0 deterministic weekly report and handoff — no external AI/API. */
+var v4Ready=false;
+let reportEnd=nowKey(),handoffProfile=null,v4ToastTimer=null;
+const reportWithin=(r,start,end)=>!!r.date&&r.date>=start&&r.date<=end;
+const reportGroupCount=(rows,key)=>Object.entries(rows.reduce((a,r)=>(a[r[key]]=(a[r[key]]||0)+1,a),Object.create(null))).sort((a,b)=>b[1]-a[1]);
+function reportSnapshot(p,end){
+ const start=addDays(end,-6),inside=(r)=>reportWithin(r,start,end);
+ const journal=p.journal.filter(inside).sort(newest),health=p.health.filter(inside).sort(newest),expenses=p.expenses.filter(inside).sort(newest),tasks=p.tasks.filter(inside).sort(oldest),appts=p.appointments.filter(inside).sort(oldest);
+ const gross=expenses.reduce((n,r)=>n+r.amount,0),subsidy=expenses.reduce((n,r)=>n+r.subsidy,0);
+ const days=Array.from({length:7},(_,i)=>{const date=addDays(start,i);return {date,count:journal.filter(r=>r.date===date).length+health.filter(r=>r.date===date).length}});
+ const marked=journal.filter(r=>r.status==='與平常不同'||r.status==='需要提醒／協助'),observations=health.filter(r=>healthInfo[r.metric].observe);
+ const metrics=categories.health.filter(x=>!healthInfo[x].observe).map(metric=>({metric,rows:health.filter(r=>r.metric===metric)})).filter(x=>x.rows.length);
+ return {start,end,journal,health,expenses,tasks,appts,gross,subsidy,net:gross-subsidy,days,marked,observations,metrics,open:tasks.filter(openTask),done:tasks.filter(r=>!openTask(r))};
+}
+function handoffSnapshot(p,days,today=nowKey()){
+ const start=addDays(today,1-days),inside=r=>reportWithin(r,start,today);
+ const journal=p.journal.filter(inside).sort(newest),health=p.health.filter(inside).sort(newest);
+ const tasks=p.tasks.filter(openTask).sort(oldest);
+ const appointments=p.appointments.filter(r=>pendingAppt(r)&&r.date<=addDays(today,2)).sort(oldest);
+ return {start,today,journal,health,tasks,appointments};
+}
+const v4Empty=msg=>'<p class="report-empty">'+escape(msg)+'</p>';
+function v4Line(title,meta,note='',chip=''){
+ return '<div class="report-line"><div><b>'+escape(title)+'</b>'+(meta?'<small>'+escape(meta)+'</small>':'')+(note?'<p>'+escape(note)+'</p>':'')+'</div>'+chip+'</div>';
+}
+function v4Section(title,body){return '<section class="panel report-card"><h2>'+escape(title)+'</h2>'+body+'</section>'}
+function v4CountList(rows,renderer,empty,limit=8){
+ return rows.length?'<div class="report-lines">'+rows.slice(0,limit).map(renderer).join('')+'</div>'+(rows.length>limit?'<p class="report-meta">頁面顯示前 '+limit+' 筆（共 '+rows.length+' 筆），完整內容可下載文字檔。</p>':''):v4Empty(empty);
+}
+const journalLine=r=>v4Line(r.category+' · '+r.status,dateLine(r)+(r.caregiver?' ・ '+r.caregiver:''),r.note);
+const healthLine=r=>v4Line(r.metric+(healthInfo[r.metric].observe?'':' · '+healthVal(r)),dateLine(r)+(r.context?' ・ '+r.context:'')+(r.caregiver?' ・ '+r.caregiver:''),r.note);
+const taskLine=r=>v4Line(r.title,'負責：'+r.owner+' ・ 期限：'+dateLine(r),r.note,taskChip(r));
+const apptLine=r=>v4Line(r.title,dateLine(r)+' ・ '+r.location+(r.department?' ・ '+r.department:'')+(r.owner?' ・ 陪診：'+r.owner:''),r.note,appointmentChip(r));
+function renderWeeklyReport(){
+ const date=reportEnd;
+ const p=currentProfile(),r=reportSnapshot(p,date),count=r.journal.length+r.health.length;
+ $('reportEnd').max=nowKey();$('reportEnd').value=date;
+ $('reportPrev').disabled=addDays(date,-7)<'1900-01-07';
+ $('reportContent').innerHTML='<div class="report-intro"><h2>'+escape(p.name)+'｜'+fmtDate(r.start)+' – '+fmtDate(r.end)+'</h2><p>'+(count?'此期間有 '+count+' 筆生活／健康紀錄、'+r.marked.length+' 筆需要提醒協助或與平常不同的日誌。':'這段期間尚未有生活或健康紀錄。')+' 以下為實際填寫的資訊與計算結果，不是醫療評估。</p></div>'+
+ '<div class="report-kpis">'+summaryTile('照顧日誌',r.journal.length+' 筆')+summaryTile('健康紀錄',r.health.length+' 筆')+summaryTile('期間到期・未完成／全部',r.open.length+' / '+r.tasks.length+' 項')+summaryTile('期間家庭實付',cash(r.net))+'</div>'+
+ '<div class="report-grid"><div class="report-column">'+
+ v4Section('七天紀錄活動', '<div class="report-activity" aria-label="每日生活及健康紀錄筆數">'+r.days.map(d=>'<div class="activity-col"><b>'+d.count+'</b><div class="activity-track" aria-hidden="true"><div class="activity-fill" style="height:'+Math.round(100*d.count/Math.max(1,...r.days.map(x=>x.count)))+'%"></div></div><small>'+fmtDateShort(d.date)+'</small></div>').join('')+'</div><p class="report-meta">總計 '+count+' 筆生活與健康紀錄；沒有紀錄不表示沒有照顧。</p>'+
+ (r.journal.length?'<h3>日誌主題分布</h3>'+reportGroupCount(r.journal,'category').map(([key,n])=>v4Line(key,'', '', '<span class="report-chip">'+n+' 筆</span>')).join(''):''))+
+ v4Section('家人標記的照顧變化', v4CountList(r.marked,journalLine,'期間內沒有標記「需要提醒／協助」或「與平常不同」的日誌。')+
+ '<h3>健康觀察</h3>'+v4CountList(r.observations,healthLine,'期間內沒有症狀或其他觀察紀錄。'))+
+ v4Section('全部照顧日誌',v4CountList(r.journal,journalLine,'期間內尚無照顧日誌。',6))+
+ '</div><div class="report-column">'+
+ v4Section('健康量測摘要',r.metrics.length?r.metrics.map(({metric,rows})=>{const latest=rows[0],earliest=rows[rows.length-1];return v4Line(metric,rows.length+' 筆量測 ・ 最近 '+dateLine(latest),'最近：'+healthVal(latest)+(rows.length>1?'\n最早：'+healthVal(earliest)+'（'+dateLine(earliest)+'）':'')+(latest.note?'\n備註：'+latest.note:''))}).join('')+'<p class="report-meta">顯示實際首末量測，不判斷數值高低或變化原因。完整量測可於健康紀錄及週報文字檔查看。</p>':v4Empty('期間內沒有量測值。'))+
+ v4Section('期間到期的家庭分工','<p class="report-meta">'+r.done.length+' 項目前已完成、'+r.open.length+' 項仍未完成（依期限與目前狀態）。</p>'+v4CountList(r.tasks,taskLine,'期間內沒有設定期限的分工。'))+
+ v4Section('期間回診',v4CountList(r.appts,apptLine,'期間內沒有回診行程。'))+
+ v4Section('支出與補助','<div class="report-line"><b>總支出</b><b>'+cash(r.gross)+'</b></div><div class="report-line"><b>已領補助／退費</b><b>'+cash(r.subsidy)+'</b></div><div class="report-line"><b>家庭實付</b><b>'+cash(r.net)+'</b></div>'+barChart(r.expenses))+
+ '</div></div>';
+}
+function weeklyText(p,r){
+ const lj=x=>dateLine(x)+'｜'+x.category+'｜'+x.status+(x.caregiver?'｜紀錄者：'+x.caregiver:'')+'\n'+x.note;
+ const lh=x=>dateLine(x)+'｜'+x.metric+'｜'+healthVal(x)+(x.context?'｜情境：'+x.context:'')+(x.caregiver?'｜紀錄者：'+x.caregiver:'')+(x.note?'\n'+x.note:'');
+ const lt=x=>x.title+'｜'+x.status+'｜負責：'+x.owner+'｜期限：'+dateLine(x)+(x.note?'\n'+x.note:'');
+ const la=x=>dateLine(x)+'｜'+x.title+'｜'+x.location+(x.department?'｜'+x.department:'')+'｜'+x.status+(x.owner?'｜陪診：'+x.owner:'')+(x.note?'\n'+x.note:'');
+ const le=x=>fmtDate(x.date)+'｜'+x.category+'｜'+x.title+'｜總支出 '+cash(x.amount)+'｜已領補助／退費 '+cash(x.subsidy)+'｜實付 '+cash(net(x))+(x.owner?'｜付款：'+x.owner:'')+(x.note?'\n'+x.note:'');
+ const group=(title,rows,fn)=>['【'+title+'】',...(rows.length?rows.map(fn):['無相關紀錄']),''];
+ return ['陪你一起｜照顧週報','照顧對象：'+p.name,'期間：'+fmtDate(r.start)+' – '+fmtDate(r.end),'產出日期：'+nowKey(),'依實際紀錄整理，非醫療判讀；狀態為目前狀態。','', '日誌 '+r.journal.length+' 筆｜健康 '+r.health.length+' 筆｜期間到期分工 '+r.done.length+' 項完成 / '+r.tasks.length+' 項','總支出 '+cash(r.gross)+'｜已領補助／退費 '+cash(r.subsidy)+'｜實付 '+cash(r.net),'',...group('照顧日誌',r.journal,lj),...group('健康量測與觀察',r.health,lh),...group('期限落於期間的分工',r.tasks,lt),...group('回診',r.appts,la),...group('支出明細',r.expenses,le),'資料可能含有敏感資訊，請在取得同意後分享並妥善保管。'].join('\r\n');
+}
+function handoffText(p,r){
+ const name=$('handoffTo').value.trim(),by=$('handoffBy').value.trim(),note=$('handoffNote').value.trim();
+ const list=(title,rows,fn)=>['【'+title+'】',...(rows.length?rows.map(fn):['無相關紀錄']),''];
+ return ['陪你一起｜家庭照顧交接','照顧對象：'+p.name,'交接日期：'+fmtDate(r.today),'回顧期間：'+fmtDate(r.start)+' – '+fmtDate(r.today),...(by?['交接人：'+by]:[]),...(name?['接手人：'+name]:[]),'',...list('補充交接事項',note?[note]:[],x=>x),...list('未完成分工（含逾期及未定期限）',r.tasks,x=>x.title+'｜'+x.status+'｜負責：'+x.owner+'｜期限：'+dateLine(x)+(x.note?'\n'+x.note:'')),...list('未來三天及日期已過待確認的回診',r.appointments,x=>dateLine(x)+'｜'+x.title+'｜'+x.location+(x.department?'｜'+x.department:'')+(x.owner?'｜陪診：'+x.owner:'')+(x.note?'\n'+x.note:'')),...list('近期照顧日誌',r.journal,x=>dateLine(x)+'｜'+x.category+'｜'+x.status+(x.caregiver?'｜紀錄：'+x.caregiver:'')+'\n'+x.note),...list('近期健康紀錄',r.health,x=>dateLine(x)+'｜'+x.metric+'｜'+healthVal(x)+(x.context?'｜'+x.context:'')+(x.caregiver?'｜紀錄：'+x.caregiver:'')+(x.note?'\n'+x.note:'')),'以上為本機紀錄，不是醫療建議。請確認內容並妥善保管。'].join('\r\n');
+}
+function renderHandoff(){
+ const p=currentProfile();
+ if(handoffProfile!==p.id){handoffProfile=p.id;['handoffTo','handoffBy','handoffNote'].forEach(id=>$(id).value='');$('handoffFeedback').textContent='';}
+ const r=handoffSnapshot(p,Number($('handoffDays').value)||3);
+ $('handoffContent').innerHTML='<div class="report-intro"><h2>'+escape(p.name)+'</h2><p>'+fmtDate(r.start)+' – '+fmtDate(r.today)+'　｜　'+r.tasks.length+' 項未完成分工、'+r.appointments.length+' 筆近期或待確認回診</p></div><div class="report-column">'+
+ v4Section('待接手的家庭分工',v4CountList(r.tasks,taskLine,'目前沒有未完成分工。',10))+
+ v4Section('近期回診（含日期已過待確認）',v4CountList(r.appointments,apptLine,'未來三天沒有待回診或日期已過待確認的行程。',8))+
+ v4Section('近期生活觀察',v4CountList(r.journal,journalLine,'期間內尚無照顧日誌。',8))+
+ v4Section('近期健康紀錄',v4CountList(r.health,healthLine,'期間內尚無健康紀錄。',8))+'</div>';
+ $('handoffPreview').value=handoffText(p,r);
+}
+function refreshHandoffText(){const p=currentProfile(),r=handoffSnapshot(p,Number($('handoffDays').value)||3);$('handoffPreview').value=handoffText(p,r);}
+function renderV4Insights(){
+ const p=currentProfile(),today=nowKey(),r=reportSnapshot(p,today);
+ $('homeWeekCount').textContent=r.journal.length+r.health.length;
+ renderWeeklyReport();renderHandoff();
+}
+function showV4Toast(message,error=false){
+ const el=$('v4Toast');el.textContent=message;el.classList.toggle('error',error);el.hidden=false;clearTimeout(v4ToastTimer);v4ToastTimer=setTimeout(()=>{el.hidden=true},3500);
+}
+function v4Route(){
+ const id=navActive();
+ const navLabel=Array.from(document.querySelectorAll('#nav [data-nav]')).find(a=>a.dataset.nav===id)?.lastElementChild?.textContent;
+ $('contextTitle').textContent=navLabel||document.querySelector('#'+id+' h1')?.textContent||'照顧指南';
+ $('moreNavigation').setAttribute('aria-expanded','false');
+ if(id==='home'||id==='report'||id==='handoff')renderV4Insights();
+}
+function printWeekly(){
+ document.body.classList.add('print-report');$('report').classList.add('print-v4-active');
+ try{window.print()}finally{document.body.classList.remove('print-report');$('report').classList.remove('print-v4-active')}
+}
+$('reportEnd').addEventListener('change',e=>{
+ const date=e.target.value;
+ if(!validDate(date)||date<'1900-01-07'||date>nowKey()){e.target.value=reportEnd;showV4Toast('請選擇有效且不晚於今天的日期。',true);return;}
+ reportEnd=date;renderWeeklyReport();
+});
+$('reportPrev').addEventListener('click',()=>{const date=addDays(reportEnd,-7);if(date>='1900-01-07'){reportEnd=date;renderWeeklyReport();}});
+$('reportNow').addEventListener('click',()=>{reportEnd=nowKey();renderWeeklyReport();});
+$('reportDownload').addEventListener('click',()=>{const p=currentProfile(),r=reportSnapshot(p,reportEnd);fileDownload('陪你一起_照顧週報_'+r.start+'_'+r.end+'.txt','\uFEFF'+weeklyText(p,r),'text/plain;charset=utf-8');});
+$('reportPrint').addEventListener('click',printWeekly);
+$('handoffDays').addEventListener('change',renderHandoff);
+['handoffTo','handoffBy','handoffNote'].forEach(id=>$(id).addEventListener('input',refreshHandoffText));
+$('downloadHandoff').addEventListener('click',()=>{refreshHandoffText();fileDownload('陪你一起_家庭交接_'+nowKey()+'.txt','\uFEFF'+$('handoffPreview').value,'text/plain;charset=utf-8');$('handoffFeedback').textContent='已產生交接文字檔。';});
+$('copyHandoff').addEventListener('click',async()=>{
+ refreshHandoffText();
+ const el=$('handoffPreview');
+ try{if(!navigator.clipboard?.writeText)throw new Error('unsupported');await navigator.clipboard.writeText(el.value);$('handoffFeedback').textContent='已複製交接文字。';}
+ catch{el.focus();el.select();try{if(document.execCommand('copy')){$('handoffFeedback').textContent='已複製交接文字。';return;}}catch{}$('handoffFeedback').textContent='已選取交接文字，請使用裝置的複製功能。';}
+});
+$('moreNavigation').addEventListener('click',()=>{document.querySelector('.menu').click();$('moreNavigation').setAttribute('aria-expanded',document.querySelector('.menu').getAttribute('aria-expanded'));});
+document.addEventListener('click',e=>{
+ const close=e.target.closest('[data-close-form]');if(close){const type=close.dataset.closeForm;if(formDirty[type]&&!confirm('放棄尚未儲存的表單內容？'))return;renderForm(type);$(type+'FormPanel').classList.remove('mobile-open');}
+ const link=e.target.closest('#nav a');if(link&&link.hash===location.hash){$('nav').classList.remove('open');document.querySelector('.menu').setAttribute('aria-expanded','false');$('moreNavigation').setAttribute('aria-expanded','false');}
+});
+document.querySelector('.menu').addEventListener('click',()=>{$('moreNavigation').setAttribute('aria-expanded',document.querySelector('.menu').getAttribute('aria-expanded'));});
+v4Ready=true;renderV4Insights();v4Route();window.addEventListener('hashchange',v4Route);
+
+</script></body></html>
